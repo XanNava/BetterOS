@@ -1,0 +1,26 @@
+# Visual Studio / IDE state (locked while VS is open; breaks "stage all")
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.idea/
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.pdb
+*.cache
+
+# Package folders and test output
+node_modules/
+packages/
+TestResults/
+
+# Logs and temp
+*.log
+*.tmp
