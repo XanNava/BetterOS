@@ -13,7 +13,8 @@ public sealed class AiCommandLayer(
 	IAiClientStore clientStore,
 	ICurrentFolder currentFolder,
 	IStateStore stateStore,
-	IOutputWriter output) : IServiceCommandLayer {
+	IOutputWriter output,
+	AiPricing pricing) : IServiceCommandLayer {
 
 	private delegate Task<DtResult> Handler(
 		AiCommandLayer self,
@@ -60,6 +61,14 @@ public sealed class AiCommandLayer(
 			(self, command, ct) => self.UseAsync(command, ct)),
 
 		new(
+			new CommandDefinition("budget", "Shows the AI budget; no AI request is sent once it's spent.", [
+				new("--set", "Budget in dollars, e.g. 5 (what you put on the API); none clears it."),
+				new("--reset", "Start counting spending from zero again (e.g. after adding funds)."),
+				new("--check", "Fail (an error) when the budget is used up - for a worker that checks it.")
+			]),
+			(self, command, ct) => self.BudgetAsync(command, ct)),
+
+		new(
 			new CommandDefinition("models", "Lists model IDs a provider currently offers.", [
 				new("--id", "Saved client nickname to query; omit to use --provider directly."),
 				new("--provider", "openai, openai-compatible, or claude; required without --id."),
@@ -100,13 +109,25 @@ public sealed class AiCommandLayer(
 		string text,
 		CancellationToken cancellationToken) {
 
-		var answer = await aiClient.AskAsync(
+		var reply = await aiClient.AskWithUsageAsync(
 			null,
 			[new ChatMessage("user", text)],
 			cancellationToken);
 
-		output.WriteLine(answer);
+		output.WriteLine(reply.Text);
+		await WriteUsageAsync(reply, cancellationToken);
 		return DtResult.Continue();
+	}
+
+	// What the request cost, on one line after the answer - the same form as
+	// a worker's AI step, so the terminal adds it up on the command.
+	private async Task WriteUsageAsync(AiReply reply, CancellationToken cancellationToken) {
+		if (reply.InputTokens is not { } input || reply.OutputTokens is not { } outputTokens) {
+			return;
+		}
+
+		var cost = await pricing.CostAsync(reply.Model, input, outputTokens, cancellationToken);
+		output.WriteLine($"    {reply.Model} ({reply.ProfileId}): {input:N0} tokens in, {outputTokens:N0} out · {AiPricing.Money(cost)}");
 	}
 
 	private async Task<DtResult> AskAsync(
@@ -133,9 +154,11 @@ public sealed class AiCommandLayer(
 		messages.Add(new ChatMessage("user", prompt));
 
 		var clientId = command.Flags.TryGetValue("--id", out var id) ? id.Trim() : null;
-		var answer = await aiClient.AskAsync(clientId, messages, cancellationToken);
+		var reply = await aiClient.AskWithUsageAsync(clientId, messages, cancellationToken);
+		var answer = reply.Text;
 
 		output.WriteLine(answer);
+		await WriteUsageAsync(reply, cancellationToken);
 
 		if (command.Flags.TryGetValue("--output", out var outputPath)) {
 			var resolvedOutput = currentFolder.Resolve(outputPath);
@@ -158,6 +181,8 @@ public sealed class AiCommandLayer(
 			throw new CommandValidationException(
 				"Use either --api-key or --api-key-env, not both.");
 		}
+
+		RejectBareKey(command);
 
 		var profile = await clientStore.LoadAsync(id, cancellationToken)
 			?? new AiClientProfile { Id = id };
@@ -251,9 +276,11 @@ public sealed class AiCommandLayer(
 
 			var credential = !string.IsNullOrWhiteSpace(profile.ApiKeyEnvironmentVariable)
 				? $"environment: {profile.ApiKeyEnvironmentVariable}"
-				: string.IsNullOrWhiteSpace(profile.ApiKey)
-					? "no saved key"
-					: "saved key";
+				: profile.KeyUnreadable
+					? "saved key can't be read on this account - set it again"
+					: string.IsNullOrWhiteSpace(profile.ApiKey)
+						? "no saved key"
+						: KeyProtection.IsAvailable ? "saved key (encrypted)" : "saved key";
 
 			output.WriteLine(
 				$"{profile.Id}{marker} | {profile.Provider} | " +
@@ -261,6 +288,37 @@ public sealed class AiCommandLayer(
 		}
 
 		return DtResult.Continue();
+	}
+
+	private async Task<DtResult> BudgetAsync(
+		ParsedCommand command,
+		CancellationToken cancellationToken) {
+
+		if (command.Flags.TryGetValue("--set", out var set)) {
+			var text = set.Trim().TrimStart('$');
+
+			if (text.Equals("none", StringComparison.OrdinalIgnoreCase) || text.Length == 0) {
+				await pricing.SetBudgetAsync(null, cancellationToken);
+				output.WriteLine("Budget cleared: AI requests aren't limited by total spending.");
+			} else if (decimal.TryParse(text, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var dollars) && dollars > 0) {
+				await pricing.SetBudgetAsync(dollars, cancellationToken);
+				output.WriteLine($"Budget set to {AiPricing.Money(dollars)}.");
+			} else {
+				throw new CommandValidationException("--set takes dollars, e.g. --set 5 (or --set none).");
+			}
+		}
+
+		if (command.Flags.ContainsKey("--reset")) {
+			await pricing.ResetSpentAsync(cancellationToken);
+			output.WriteLine("Spending counted from zero again, from today.");
+		}
+
+		var budget = await pricing.BudgetAsync(cancellationToken);
+		output.WriteLine(budget.Describe());
+
+		return command.Flags.ContainsKey("--check") && budget.Exhausted
+			? DtResult.Continue($"Error: the AI budget is used up ({AiPricing.Money(budget.Spent)} of {AiPricing.Money(budget.Max)}).")
+			: DtResult.Continue();
 	}
 
 	private async Task<DtResult> UseAsync(
@@ -303,6 +361,8 @@ public sealed class AiCommandLayer(
 					"Use either --api-key or --api-key-env, not both.");
 			}
 
+			RejectBareKey(command);
+
 			// Built ad hoc for this one query - never saved to clients.json.
 			profile = new AiClientProfile {
 				Id = "(query)",
@@ -337,6 +397,17 @@ public sealed class AiCommandLayer(
 		}
 
 		return DtResult.Continue();
+	}
+
+	// A bare --api-key is the front end's cue to ask for the key, hidden
+	// (SecretFlags). Arriving here bare means nothing asked - don't save
+	// "true" as the key.
+	private static void RejectBareKey(ParsedCommand command) {
+		if (command.BareFlags.Contains("--api-key")) {
+			throw new CommandValidationException(
+				"--api-key needs the key. Type the command in a command window (GUI or console) " +
+				"and leave the value out: Alexander asks for it there, hidden. Or use --api-key-env NAME.");
+		}
 	}
 
 	private static void ValidateId(string id) {

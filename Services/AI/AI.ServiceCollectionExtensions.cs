@@ -12,7 +12,9 @@ public static class AiServiceCollectionExtensions {
 
 		services
 			.AddHttpClient("Ai", client => {
-				client.Timeout = TimeSpan.FromMinutes(3);
+				// The SDKs' default: a full 16,000-token reply with thinking can
+				// take several minutes, and a request is never retried.
+				client.Timeout = TimeSpan.FromMinutes(10);
 			})
 			.ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler {
 				AllowAutoRedirect = false
@@ -23,11 +25,16 @@ public static class AiServiceCollectionExtensions {
 		services.AddSingleton<IAiProvider, ClaudeProvider>();
 		services.AddSingleton<IAiClient, AiClient>();
 		services.AddSingleton<IAiClientStore, AiClientStore>();
+		services.AddSingleton<AiPricing>();
 
 		// Registering the layer is the whole hookup: the shell command
 		// layer discovers every IServiceCommandLayer and wires in /ai and
 		// its commands from it.
 		services.AddSingleton<IServiceCommandLayer, AiCommandLayer>();
+
+		// The same for its windows: the GUI lists every IServiceViewProvider's
+		// views (View > Service views) - "Claude API usage" here.
+		services.AddSingleton<Alexander.Graphics.IServiceViewProvider, AiViewProvider>();
 
 		return services;
 	}

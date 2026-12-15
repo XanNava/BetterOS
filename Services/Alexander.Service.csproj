@@ -5,6 +5,10 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<RootNamespace>Alexander.Capabilities</RootNamespace>
+
+		<!-- Nightreign/: the screen capture calls Direct3D through raw
+		     vtable pointers (Nightreign.Native.cs). -->
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>
 
 	<!-- Holds two Category-level namespaces under Capabilities:
@@ -15,6 +19,8 @@
 	     Alexander.Services.AI before this rename. -->
 	<ItemGroup>
 		<ProjectReference Include="..\Platform\Shared\Alexander.Shared.csproj" />
+		<ProjectReference Include="..\Platform\Graphics\Alexander.Graphics.csproj" />
+		<ProjectReference Include="..\Platform\Contracts\Alexander.IDT.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

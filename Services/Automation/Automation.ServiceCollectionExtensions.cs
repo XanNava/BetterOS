@@ -1,3 +1,4 @@
+using Alexander.Contracts;
 using Alexander.Graphics;
 using Alexander.Services.Contracts;
 
@@ -34,6 +35,9 @@ public static class AutomationServiceCollectionExtensions {
 		// Custom windows for the GUI (see AutomationStatusView). Hosts
 		// without a GUI never ask for them.
 		services.AddSingleton<IServiceViewProvider, AutomationViewProvider>();
+
+		// The running instances, listed in the GUI's Services panel.
+		services.AddSingleton<IServiceWorkerSource, AutomationWorkerSource>();
 
 		return services;
 	}

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Alexander.Core.csproj": {}
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Core\\Alexander.Core.csproj": {}
   },
   "projects": {
-    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj": {
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
-        "projectName": "Alexander.IDT",
-        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
+        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
+        "projectName": "Alexander.Contracts",
+        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
         "packagesPath": "C:\\Users\\Alexa\\.nuget\\packages\\",
-        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\obj\\",
+        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -72,14 +72,14 @@
         }
       }
     },
-    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Alexander.Core.csproj": {
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Core\\Alexander.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Alexander.Core.csproj",
+        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Core\\Alexander.Core.csproj",
         "projectName": "Alexander.Core",
-        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Alexander.Core.csproj",
+        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Core\\Alexander.Core.csproj",
         "packagesPath": "C:\\Users\\Alexa\\.nuget\\packages\\",
-        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\obj\\",
+        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -102,14 +102,17 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj": {
-                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj"
+              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj": {
+                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj"
               },
-              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
-                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj"
+              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj": {
+                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj"
               },
-              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Alexander.Service.csproj": {
-                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Alexander.Service.csproj"
+              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
+                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj"
+              },
+              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Services\\Alexander.Service.csproj": {
+                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Services\\Alexander.Service.csproj"
               }
             }
           }
@@ -138,6 +141,10 @@
             "Microsoft.Extensions.Http": {
               "target": "Package",
               "version": "[8.0.0, )"
+            },
+            "Microsoft.PowerShell.SDK": {
+              "target": "Package",
+              "version": "[7.4.22, )"
             }
           },
           "imports": [
@@ -160,14 +167,14 @@
         }
       }
     },
-    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
-        "projectName": "Alexander.Shared",
-        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
+        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
+        "projectName": "Alexander.Graphics",
+        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
         "packagesPath": "C:\\Users\\Alexa\\.nuget\\packages\\",
-        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\obj\\",
+        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -228,14 +235,82 @@
         }
       }
     },
-    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Alexander.Service.csproj": {
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Alexander.Service.csproj",
-        "projectName": "Alexander.Service",
-        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Alexander.Service.csproj",
+        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
+        "projectName": "Alexander.Shared",
+        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
         "packagesPath": "C:\\Users\\Alexa\\.nuget\\packages\\",
-        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\obj\\",
+        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\Alexa\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.400"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Services\\Alexander.Service.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Services\\Alexander.Service.csproj",
+        "projectName": "Alexander.Service",
+        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Services\\Alexander.Service.csproj",
+        "packagesPath": "C:\\Users\\Alexa\\.nuget\\packages\\",
+        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Services\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -258,8 +333,14 @@
             "framework": "net8.0",
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
-                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj"
+              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj": {
+                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj"
+              },
+              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj": {
+                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj"
+              },
+              "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
+                "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj"
               }
             }
           }

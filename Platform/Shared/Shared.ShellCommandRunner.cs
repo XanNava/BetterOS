@@ -4,6 +4,10 @@ namespace Alexander.Shared;
 
 public sealed record CommandResult(int ExitCode);
 
+// Everything a program printed, stdout then stderr, for callers that
+// read the output rather than show it (see CaptureAsync).
+public sealed record CapturedOutput(int ExitCode, string Text, bool TimedOut);
+
 // Runs shell commands and files with the OS-appropriate program, output
 // streamed live via callbacks rather than buffered until the process
 // exits - important for anything long-running (a build, a test run).
@@ -44,6 +48,111 @@ public static class ShellCommandRunner {
 			onOutput,
 			onError,
 			cancellationToken);
+	}
+
+	// Runs a program directly (no shell, so arguments are passed exactly
+	// as given) and collects its output. stdin is closed straight away:
+	// nothing here can answer a prompt, and in host mode the Shell's own
+	// stdin is the GUI's protocol pipe, which a child must never read.
+	// Past the timeout the process tree is killed and TimedOut is set.
+	public static async Task<CapturedOutput> CaptureAsync(
+		IReadOnlyList<string> commandLine,
+		string workingDirectory,
+		TimeSpan timeout,
+		CancellationToken cancellationToken) {
+
+		var program = FindProgram(commandLine[0])
+			?? throw new FileNotFoundException(
+				$"No program named '{commandLine[0]}' was found on PATH.");
+
+		var startInfo = NewStartInfo(workingDirectory);
+		startInfo.RedirectStandardInput = true;
+		startInfo.StandardOutputEncoding = System.Text.Encoding.UTF8;
+		startInfo.StandardErrorEncoding = System.Text.Encoding.UTF8;
+
+		// Plain text: no color codes, no terminal tricks.
+		startInfo.Environment["NO_COLOR"] = "1";
+		startInfo.Environment["TERM"] = "dumb";
+
+		var extension = Path.GetExtension(program);
+
+		if (OperatingSystem.IsWindows()
+			&& (extension.Equals(".cmd", StringComparison.OrdinalIgnoreCase)
+				|| extension.Equals(".bat", StringComparison.OrdinalIgnoreCase))) {
+
+			// Batch files (npm.cmd, ...) only run through cmd.exe.
+			startInfo.FileName = Environment.GetEnvironmentVariable("ComSpec") ?? "cmd.exe";
+			startInfo.ArgumentList.Add("/d");
+			startInfo.ArgumentList.Add("/c");
+			startInfo.ArgumentList.Add(program);
+		} else {
+			startInfo.FileName = program;
+		}
+
+		foreach (var argument in commandLine.Skip(1)) {
+			startInfo.ArgumentList.Add(argument);
+		}
+
+		using var process = new Process { StartInfo = startInfo };
+		using var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+		timeoutSource.CancelAfter(timeout);
+
+		process.Start();
+		process.StandardInput.Close();
+
+		var standardOutput = process.StandardOutput.ReadToEndAsync(timeoutSource.Token);
+		var standardError = process.StandardError.ReadToEndAsync(timeoutSource.Token);
+
+		try {
+			await process.WaitForExitAsync(timeoutSource.Token);
+
+			return new CapturedOutput(
+				process.ExitCode,
+				await standardOutput + await standardError,
+				TimedOut: false);
+		}
+		catch (OperationCanceledException) {
+			try {
+				process.Kill(entireProcessTree: true);
+			}
+			catch (InvalidOperationException) {
+				// Already exited.
+			}
+
+			cancellationToken.ThrowIfCancellationRequested();
+			return new CapturedOutput(-1, "", TimedOut: true);
+		}
+	}
+
+	// Resolves a program name the way a shell would: PATH, and on Windows
+	// PATHEXT (so "npm" finds npm.cmd). A name with a directory in it is
+	// taken as a path.
+	public static string? FindProgram(string name) {
+		if (name.Contains(Path.DirectorySeparatorChar)
+			|| name.Contains(Path.AltDirectorySeparatorChar)) {
+
+			return File.Exists(name) ? Path.GetFullPath(name) : null;
+		}
+
+		string[] extensions = OperatingSystem.IsWindows() && !Path.HasExtension(name)
+			? (Environment.GetEnvironmentVariable("PATHEXT") ?? ".COM;.EXE;.BAT;.CMD")
+				.Split(';', StringSplitOptions.RemoveEmptyEntries)
+			: [""];
+
+		var folders = (Environment.GetEnvironmentVariable("PATH") ?? "")
+			.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+
+		foreach (var folder in folders) {
+			foreach (var extension in extensions) {
+				var candidate = Path.Combine(folder.Trim('"'), name + extension);
+
+				if (File.Exists(candidate)) {
+					return candidate;
+				}
+			}
+		}
+
+		return null;
 	}
 
 	private static ProcessStartInfo BuildShellStartInfo(

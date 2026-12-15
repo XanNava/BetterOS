@@ -3,6 +3,18 @@
   "WorkspaceRootPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\shell\\shell.program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|solutionrelative:platform\\shell\\shell.program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\shell\\todo.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|solutionrelative:platform\\shell\\todo.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\core\\core.sinkoutputwriter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|solutionrelative:platform\\core\\core.sinkoutputwriter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{06728EFE-1FE3-C55E-455A-221F7182A933}|Platform\\Hosting\\Alexander.Hosting.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\hosting\\hosting.hostprotocol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{06728EFE-1FE3-C55E-455A-221F7182A933}|Platform\\Hosting\\Alexander.Hosting.csproj|solutionrelative:platform\\hosting\\hosting.hostprotocol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -47,36 +59,12 @@
       "RelativeMoniker": "D:0:0:{3873BBA3-A865-CF5D-9264-CBF6287EF422}|Platform\\Contracts\\Alexander.IDT.csproj|solutionrelative:platform\\contracts\\idt.commanddefinition.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\core\\commands\\core.corecommandhandlers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|solutionrelative:platform\\core\\commands\\core.corecommandhandlers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\shell\\shell.program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|solutionrelative:platform\\shell\\shell.program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\shell\\shell.pluginloadcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|solutionrelative:platform\\shell\\shell.pluginloadcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\shell\\shell.consolecompletion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{33333333-3333-3333-3333-333333333333}|Platform\\Shell\\Alexander.Shell.csproj|solutionrelative:platform\\shell\\shell.consolecompletion.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\core\\commands\\core.commanddispatcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|solutionrelative:platform\\core\\commands\\core.commanddispatcher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\core\\commands\\core.filecommandhandlers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|solutionrelative:platform\\core\\commands\\core.filecommandhandlers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\core\\commands\\core.icommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|solutionrelative:platform\\core\\commands\\core.icommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\core\\commands\\core.lifecyclecommandhandlers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|solutionrelative:platform\\core\\commands\\core.lifecyclecommandhandlers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{22222222-2222-2222-2222-222222222222}|Platform\\Core\\Alexander.Core.csproj|c:\\(work)\\(sys0)\\alexander\\alexander.prototype\\alexander\\platform\\core\\core.commandcatalog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -193,11 +181,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "Shell.CoreHost.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\Shell.CoreHost.cs",
               "RelativeDocumentMoniker": "Platform\\Shell\\Shell.CoreHost.cs",
@@ -206,26 +194,24 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-03T02:20:37.952Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "Hosting.HostProtocol.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Hosting\\Hosting.HostProtocol.cs",
               "RelativeDocumentMoniker": "Platform\\Hosting\\Hosting.HostProtocol.cs",
               "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Hosting\\Hosting.HostProtocol.cs",
               "RelativeToolTip": "Platform\\Hosting\\Hosting.HostProtocol.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFcAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAUwE0AAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-10-06T21:08:10.42Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 36,
               "Title": "Microsoft.Common.CurrentVersion.targets",
               "DocumentMoniker": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
               "RelativeDocumentMoniker": "..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
@@ -237,7 +223,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 35,
               "Title": "Alexander.Shell",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\Alexander.Shell.csproj",
               "RelativeDocumentMoniker": "Platform\\Shell\\Alexander.Shell.csproj",
@@ -248,7 +234,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 19,
               "Title": "Core.CoreEntryPoint.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.CoreEntryPoint.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Core.CoreEntryPoint.cs",
@@ -260,7 +246,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 20,
               "Title": "Core.CurrentFolderState.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.CurrentFolderState.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Core.CurrentFolderState.cs",
@@ -272,7 +258,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 21,
               "Title": "Core.ServiceCollectionExtensions.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.ServiceCollectionExtensions.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Core.ServiceCollectionExtensions.cs",
@@ -284,7 +270,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 32,
               "Title": "Automation.RepeatingCommandService.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Automation\\Automation.RepeatingCommandService.cs",
               "RelativeDocumentMoniker": "Services\\Automation\\Automation.RepeatingCommandService.cs",
@@ -296,7 +282,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 31,
               "Title": "Automation.ServiceRegistry.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Automation\\Automation.ServiceRegistry.cs",
               "RelativeDocumentMoniker": "Services\\Automation\\Automation.ServiceRegistry.cs",
@@ -308,7 +294,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "Shell.PluginLoadContext.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\Shell.PluginLoadContext.cs",
               "RelativeDocumentMoniker": "Platform\\Shell\\Shell.PluginLoadContext.cs",
@@ -320,19 +306,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 0,
               "Title": "Shell.Program.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\Shell.Program.cs",
               "RelativeDocumentMoniker": "Platform\\Shell\\Shell.Program.cs",
               "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\Shell.Program.cs",
               "RelativeToolTip": "Platform\\Shell\\Shell.Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGQAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAAGQAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T02:21:46.953Z"
+              "WhenOpened": "2026-10-03T02:21:46.953Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "Shell.ConsoleCompletion.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\Shell.ConsoleCompletion.cs",
               "RelativeDocumentMoniker": "Platform\\Shell\\Shell.ConsoleCompletion.cs",
@@ -344,7 +331,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 34,
               "Title": "Automation.FileWatcherService.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Automation\\Automation.FileWatcherService.cs",
               "RelativeDocumentMoniker": "Services\\Automation\\Automation.FileWatcherService.cs",
@@ -356,7 +343,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 33,
               "Title": "Automation.IFolderService.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Automation\\Automation.IFolderService.cs",
               "RelativeDocumentMoniker": "Services\\Automation\\Automation.IFolderService.cs",
@@ -368,7 +355,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 30,
               "Title": "AI.ChatMessage.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\AI\\AI.ChatMessage.cs",
               "RelativeDocumentMoniker": "Services\\AI\\AI.ChatMessage.cs",
@@ -380,7 +367,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 29,
               "Title": "AI.AiClient.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\AI\\AI.AiClient.cs",
               "RelativeDocumentMoniker": "Services\\AI\\AI.AiClient.cs",
@@ -392,7 +379,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 28,
               "Title": "Shared.AppLog.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Shared.AppLog.cs",
               "RelativeDocumentMoniker": "Platform\\Shared\\Shared.AppLog.cs",
@@ -404,7 +391,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 27,
               "Title": "Shared.AppPaths.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Shared.AppPaths.cs",
               "RelativeDocumentMoniker": "Platform\\Shared\\Shared.AppPaths.cs",
@@ -416,7 +403,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 26,
               "Title": "Shared.AppState.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Shared.AppState.cs",
               "RelativeDocumentMoniker": "Platform\\Shared\\Shared.AppState.cs",
@@ -428,7 +415,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 25,
               "Title": "Shared.IOutputWriter.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Shared.IOutputWriter.cs",
               "RelativeDocumentMoniker": "Platform\\Shared\\Shared.IOutputWriter.cs",
@@ -440,7 +427,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 24,
               "Title": "Shared.JsonFiles.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Shared.JsonFiles.cs",
               "RelativeDocumentMoniker": "Platform\\Shared\\Shared.JsonFiles.cs",
@@ -452,7 +439,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 23,
               "Title": "Shared.ShellCommandRunner.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Shared.ShellCommandRunner.cs",
               "RelativeDocumentMoniker": "Platform\\Shared\\Shared.ShellCommandRunner.cs",
@@ -464,7 +451,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 22,
               "Title": "Core.VersionStore.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.VersionStore.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Core.VersionStore.cs",
@@ -476,7 +463,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 18,
               "Title": "Core.CommandTrie.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.CommandTrie.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Core.CommandTrie.cs",
@@ -488,7 +475,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 17,
               "Title": "Core.CommandLayer.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.CommandLayer.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Core.CommandLayer.cs",
@@ -500,7 +487,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 16,
               "Title": "Core.CommandCatalog.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.CommandCatalog.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Core.CommandCatalog.cs",
@@ -512,7 +499,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 37,
               "Title": "Core.ServiceCommandHandlers.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.ServiceCommandHandlers.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Commands\\Core.ServiceCommandHandlers.cs",
@@ -524,67 +511,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Core.LifecycleCommandHandlers.cs",
-              "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.LifecycleCommandHandlers.cs",
-              "RelativeDocumentMoniker": "Platform\\Core\\Commands\\Core.LifecycleCommandHandlers.cs",
-              "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.LifecycleCommandHandlers.cs",
-              "RelativeToolTip": "Platform\\Core\\Commands\\Core.LifecycleCommandHandlers.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T02:25:41.786Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Core.ICommandHandler.cs",
-              "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.ICommandHandler.cs",
-              "RelativeDocumentMoniker": "Platform\\Core\\Commands\\Core.ICommandHandler.cs",
-              "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.ICommandHandler.cs",
-              "RelativeToolTip": "Platform\\Core\\Commands\\Core.ICommandHandler.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T02:25:48.293Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Core.FileCommandHandlers.cs",
-              "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.FileCommandHandlers.cs",
-              "RelativeDocumentMoniker": "Platform\\Core\\Commands\\Core.FileCommandHandlers.cs",
-              "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.FileCommandHandlers.cs",
-              "RelativeToolTip": "Platform\\Core\\Commands\\Core.FileCommandHandlers.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T02:25:54.412Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Core.CoreCommandHandlers.cs",
-              "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.CoreCommandHandlers.cs",
-              "RelativeDocumentMoniker": "Platform\\Core\\Commands\\Core.CoreCommandHandlers.cs",
-              "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.CoreCommandHandlers.cs",
-              "RelativeToolTip": "Platform\\Core\\Commands\\Core.CoreCommandHandlers.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T02:26:03.166Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Core.CommandDispatcher.cs",
-              "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.CommandDispatcher.cs",
-              "RelativeDocumentMoniker": "Platform\\Core\\Commands\\Core.CommandDispatcher.cs",
-              "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.CommandDispatcher.cs",
-              "RelativeToolTip": "Platform\\Core\\Commands\\Core.CommandDispatcher.cs",
-              "ViewState": "AgIAAEwAAAAAAAAAAAAAAAIAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-03T02:26:12.128Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 38,
               "Title": "Core.AiCommandHandlers.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Commands\\Core.AiCommandHandlers.cs",
               "RelativeDocumentMoniker": "Platform\\Core\\Commands\\Core.AiCommandHandlers.cs",
@@ -596,7 +523,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 39,
               "Title": "Contracts.IDT.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Contracts.IDT.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\Contracts.IDT.cs",
@@ -608,7 +535,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 40,
               "Title": "Contracts.ICoreLifecycle.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Contracts.ICoreLifecycle.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\Contracts.ICoreLifecycle.cs",
@@ -620,7 +547,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 41,
               "Title": "Contracts.ICoreInteraction.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Contracts.ICoreInteraction.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\Contracts.ICoreInteraction.cs",
@@ -632,7 +559,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 42,
               "Title": "Contracts.DtResult.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Contracts.DtResult.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\Contracts.DtResult.cs",
@@ -644,7 +571,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "IDT.CommandDefinition.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.CommandDefinition.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.CommandDefinition.cs",
@@ -652,12 +579,11 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.CommandDefinition.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:31.336Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:31.336Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 12,
               "Title": "IDT.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.cs",
@@ -665,12 +591,11 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:37.139Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:37.139Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 11,
               "Title": "IDT.DtResult.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.DtResult.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.DtResult.cs",
@@ -678,12 +603,11 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.DtResult.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:38.092Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:38.092Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "IDT.ICoreInteraction.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.ICoreInteraction.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.ICoreInteraction.cs",
@@ -691,12 +615,11 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.ICoreInteraction.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:38.74Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:38.74Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "IDT.ICurrentFolder.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.ICurrentFolder.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.ICurrentFolder.cs",
@@ -704,12 +627,11 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.ICurrentFolder.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:39.31Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:39.31Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 10,
               "Title": "IDT.IOutputSink.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.IOutputSink.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.IOutputSink.cs",
@@ -717,12 +639,11 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.IOutputSink.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:40.469Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:40.469Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "IDT.ICoreLifecycle.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.ICoreLifecycle.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.ICoreLifecycle.cs",
@@ -730,12 +651,11 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.ICoreLifecycle.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:42.602Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:42.602Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "IDT.ISessionInfo.cs",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\IDT.ISessionInfo.cs",
               "RelativeDocumentMoniker": "Platform\\Contracts\\IDT.ISessionInfo.cs",
@@ -743,20 +663,42 @@
               "RelativeToolTip": "Platform\\Contracts\\IDT.ISessionInfo.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-06T21:08:51.322Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:08:51.322Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Alexander.Graphics",
+              "DocumentIndex": 4,
+              "Title": "Alexander.Graphics.csproj",
               "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
               "RelativeDocumentMoniker": "Platform\\Graphics\\Alexander.Graphics.csproj",
               "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Graphics\\Alexander.Graphics.csproj",
               "RelativeToolTip": "Platform\\Graphics\\Alexander.Graphics.csproj",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-10-06T21:15:05.866Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-10-06T21:15:05.866Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Core.SinkOutputWriter.cs",
+              "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.SinkOutputWriter.cs",
+              "RelativeDocumentMoniker": "Platform\\Core\\Core.SinkOutputWriter.cs",
+              "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Core\\Core.SinkOutputWriter.cs",
+              "RelativeToolTip": "Platform\\Core\\Core.SinkOutputWriter.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-10T21:17:05.983Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TODO.txt",
+              "DocumentMoniker": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\TODO.txt",
+              "RelativeDocumentMoniker": "Platform\\Shell\\TODO.txt",
+              "ToolTip": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shell\\TODO.txt",
+              "RelativeToolTip": "Platform\\Shell\\TODO.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-10-28T19:21:30.667Z"
             }
           ]
         }

@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
-      "projectName": "Alexander.IDT",
-      "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
+      "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
+      "projectName": "Alexander.Contracts",
+      "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\Alexander.IDT.csproj",
       "packagesPath": "C:\\Users\\Alexa\\.nuget\\packages\\",
-      "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Contracts\\obj\\",
+      "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Contracts\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

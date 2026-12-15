@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "SLPKrjkxRkc=",
+  "dgSpecHash": "HC8jNVQAr9Y=",
   "success": true,
-  "projectFilePath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Services\\Alexander.Service.csproj",
+  "projectFilePath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Services\\Alexander.Service.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Alexa\\.nuget\\packages\\microsoft.extensions.configuration\\8.0.0\\microsoft.extensions.configuration.8.0.0.nupkg.sha512",
     "C:\\Users\\Alexa\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\8.0.0\\microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",

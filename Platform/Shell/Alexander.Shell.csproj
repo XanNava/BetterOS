@@ -12,6 +12,9 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\Contracts\Alexander.IDT.csproj" />
+	  <ProjectReference Include="..\Core\Alexander.Core.csproj" />
+	  <ProjectReference Include="..\Graphics\Alexander.Graphics.csproj" />
+	  <ProjectReference Include="..\Hosting\Alexander.Hosting.csproj" />
 	</ItemGroup>
 
 	<!-- Deliberately NO reference to Core: that's what lets Core be

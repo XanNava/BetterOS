@@ -16,7 +16,10 @@ public sealed class CommandLayer(
 	CommandDispatcher dispatcher,
 	CommandCatalog commands,
 	ActiveLayerState activeLayer,
+	SystemShell systemShell,
 	IServiceRegistry serviceRegistry,
+	RecordingOutputWriter recorder,
+	TerminalLog terminalLog,
 	IAppLog log) : IDT {
 
 	public string PromptLabel {
@@ -41,12 +44,15 @@ public sealed class CommandLayer(
 	public async Task<string?> StartAsync(CancellationToken cancellationToken) {
 		var state = await stateStore.LoadAsync(cancellationToken);
 
+		// This Shell's own folder after a Core reload; else (a new Shell) the
+		// last one saved by any Shell; else where it was launched.
 		folderState.Folder =
-			!string.IsNullOrWhiteSpace(state.CurrentFolder)
-			&& Directory.Exists(state.CurrentFolder)
+			CurrentFolderState.ThisShell
+			?? (!string.IsNullOrWhiteSpace(state.CurrentFolder) && Directory.Exists(state.CurrentFolder)
 				? state.CurrentFolder
-				: paths.LaunchFolder;
+				: paths.LaunchFolder);
 
+		systemShell.WarmUp();
 		log.WriteLine("Alexander started.");
 
 		return null;
@@ -58,6 +64,11 @@ public sealed class CommandLayer(
 	public IReadOnlyList<string> GetCompletions(string rawInput) {
 		if (string.IsNullOrEmpty(rawInput)) {
 			return [];
+		}
+
+		// System commands complete from PowerShell, in any layer.
+		if (rawInput.StartsWith(SystemShell.Prefix)) {
+			return systemShell.GetCompletions(rawInput);
 		}
 
 		var hasSlash = rawInput.StartsWith('/');
@@ -91,12 +102,30 @@ public sealed class CommandLayer(
 			return DtResult.Continue();
 		}
 
-		// Captured before routing - /exit changes it.
+		// Captured before routing - /exit and /cd change them. The command
+		// is logged in the folder it was run in.
 		var layer = activeLayer.Current;
+		var folder = folderState.Folder;
+		var prompt = PromptLabel;
+
+		using var recording = recorder.Begin();
+		var result = await RunAsync(trimmed, layer, cancellationToken);
+
+		// An --api-key value never reaches a log (SecretFlags).
+		var message = result.Message is null ? null : SecretFlags.Redact(result.Message);
+		terminalLog.Append(folder, prompt, SecretFlags.Redact(trimmed), SecretFlags.Redact(recording.Text), message);
+		return result;
+	}
+
+	private async Task<DtResult> RunAsync(
+		string trimmed,
+		IServiceCommandLayer? layer,
+		CancellationToken cancellationToken) {
 
 		try {
 			var result = await RouteAsync(trimmed, layer, cancellationToken);
-			log.WriteLine(layer is null ? $"> {trimmed}" : $"[{layer.Name}]> {trimmed}");
+			var logged = SecretFlags.Redact(trimmed);
+			log.WriteLine(layer is null ? $"> {logged}" : $"[{layer.Name}]> {logged}");
 			return result;
 		}
 		catch (CommandValidationException exception) {
@@ -109,7 +138,7 @@ public sealed class CommandLayer(
 				or HttpRequestException
 				or System.ComponentModel.Win32Exception) {
 
-			log.WriteLine($"Error handling '{trimmed}': {exception.Message}");
+			log.WriteLine($"Error handling '{SecretFlags.Redact(trimmed)}': {exception.Message}");
 			return DtResult.Continue($"Error: {exception.Message}");
 		}
 	}
@@ -122,14 +151,20 @@ public sealed class CommandLayer(
 		await serviceRegistry.StopAllAsync(CancellationToken.None);
 	}
 
-	// Slashed input always goes to the shell layer, so /ls, /help and
-	// /exit work from anywhere. Un-slashed input goes to the active
-	// service layer if there is one; at the shell layer the slash is
-	// optional, as before.
+	// "?" input is a system command, from any layer - always explicit,
+	// unlike the optional slash, so a system command can never be
+	// mistaken for one of ours (or ours for one of theirs). Slashed input
+	// always goes to the shell layer, so /ls, /help and /exit work from
+	// anywhere. Un-slashed input goes to the active service layer if
+	// there is one; at the shell layer the slash is optional, as before.
 	private async Task<DtResult> RouteAsync(
 		string input,
 		IServiceCommandLayer? layer,
 		CancellationToken cancellationToken) {
+
+		if (input.StartsWith(SystemShell.Prefix)) {
+			return await systemShell.ExecuteAsync(input[1..].Trim(), cancellationToken);
+		}
 
 		var hasSlash = input.StartsWith('/');
 

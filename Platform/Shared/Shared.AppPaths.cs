@@ -40,6 +40,11 @@ public sealed class AppPaths {
 	// tied to one folder's automation.
 	public string ClientsFile => Path.Combine(GlobalRoot, "clients.json");
 
+	// Learned command/flag templates for external programs (git, dotnet,
+	// ...), one JSON file per program - global for the same reason: a
+	// program's flags don't depend on which folder you run it from.
+	public string ToolPacksFolder => Path.Combine(GlobalRoot, "toolpacks");
+
 	// Same dual-location pattern the old app used: prefer the file
 	// shipped beside the Shell executable, fall back to the launch folder.
 	public string ResolveVersionFile() {

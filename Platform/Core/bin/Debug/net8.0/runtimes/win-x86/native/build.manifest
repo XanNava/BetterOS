@@ -1,0 +1,103 @@
+{
+    "Files":  [
+                  {
+                      "Paths":  [
+                                    "build.manifest"
+                                ],
+                      "Source":  "build.manifest",
+                      "Hash":  ""
+                  },
+                  {
+                      "Paths":  [
+                                    "pwrshplugin.pdb"
+                                ],
+                      "Source":  "pwrshplugin.pdb",
+                      "Hash":  "1A0175352B155D9FBA2AD8BE4660A95A6D832AC8302E3A3170F23FD5F1EA0D9D"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_2.2/manifest.cat"
+                                ],
+                      "Source":  "_manifest/spdx_2.2/manifest.cat",
+                      "Hash":  "22417F7BE1311F4BBD0C53EFB0CF0A7F188D47B2A05F2166DF42A48C8B35EAAF"
+                  },
+                  {
+                      "Paths":  [
+                                    "pwrshplugin.dll"
+                                ],
+                      "Source":  "pwrshplugin.dll",
+                      "Hash":  "4670CD4AF16DBF75D2FEBFE294A15BEAEDDA66CD8D22DB3CECBB26EA95C1F22C"
+                  },
+                  {
+                      "Paths":  [
+                                    "PowerShell.Core.Instrumentation.dll"
+                                ],
+                      "Source":  "PowerShell.Core.Instrumentation.dll",
+                      "Hash":  "627260D5D8EB7F8462ED27C16288F43B52356C47EB8CC4DDF43265C5A6D7341A"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_2.2/manifest.spdx.json.sha256"
+                                ],
+                      "Source":  "_manifest/spdx_2.2/manifest.spdx.json.sha256",
+                      "Hash":  "681A137D0CF5CA86F1F995D8418A8C982FD973458CCEAD96FD21D8767EEE6ADB"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_2.2/manifest.spdx.json"
+                                ],
+                      "Source":  "_manifest/spdx_2.2/manifest.spdx.json",
+                      "Hash":  "6FB34CDCEACEE6A9ED84E8CB2555F4E14F1B14CDC4813F66FF47983EEADF0761"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_2.2/manifest.spdx.cose"
+                                ],
+                      "Source":  "_manifest/spdx_2.2/manifest.spdx.cose",
+                      "Hash":  "72CC58368B1DA01E31DF2C549B572FFE4554EA6E290267B83DE9A594D832AB1B"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_2.2/ESRPClientLogs1008205559852.json"
+                                ],
+                      "Source":  "_manifest/spdx_2.2/ESRPClientLogs1008205559852.json",
+                      "Hash":  "7855709F69F04E2E4999FF1A5296A1BF261873862926F98A029E7100E99D9A6D"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_3.0/manifest.spdx.json.sha256"
+                                ],
+                      "Source":  "_manifest/spdx_3.0/manifest.spdx.json.sha256",
+                      "Hash":  "86971632BEE21DF41F77EA74710C428D20C4EFE28FD838FB70A85377F7DE6621"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_3.0/manifest.spdx.json"
+                                ],
+                      "Source":  "_manifest/spdx_3.0/manifest.spdx.json",
+                      "Hash":  "B446786C24F23BBDA03A45109BDE52A76E28D75AC559939A6BAEE94A80AED5CD"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_2.2/bsi.cose"
+                                ],
+                      "Source":  "_manifest/spdx_2.2/bsi.cose",
+                      "Hash":  "CAB17E271D3C988D47517E8C4CCCCE7C93CED192C53AD73F2C8454B29CE74005"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/comparison-result.json"
+                                ],
+                      "Source":  "_manifest/comparison-result.json",
+                      "Hash":  "D10370E698744BA5964246AAD046E31663711FC20C72A906FA88BCB7DB6CAC31"
+                  },
+                  {
+                      "Paths":  [
+                                    "_manifest/spdx_2.2/bsi.json"
+                                ],
+                      "Source":  "_manifest/spdx_2.2/bsi.json",
+                      "Hash":  "DE6B8E55E04C97321CFBA4845F9E1035F0D69EF89D9A2384AECAAAC0CD7D1727"
+                  }
+              ],
+    "HashType":  "SHA256Hash"
+}

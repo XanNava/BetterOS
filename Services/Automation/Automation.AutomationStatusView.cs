@@ -9,7 +9,7 @@ internal sealed class AutomationViewProvider(IServiceRegistry registry) : IServi
 	public const string StatusViewId = "service.status";
 
 	public IReadOnlyList<ServiceViewInfo> Views { get; } = [
-		new(StatusViewId, "Folder services", "Running folder-worker services, with stop buttons.")
+		new(StatusViewId, "Folder services", "Running folder-worker services, with stop buttons.", 0xE9D9, ViewGroup.Automation)   // a status readout, in the workers' purple
 	];
 
 	public ServiceView CreateView(string id, IViewHost host) {
@@ -33,7 +33,12 @@ internal sealed class AutomationStatusView(IServiceRegistry registry, IViewHost 
 	// repaint regularly rather than trying to observe every change.
 	public override TimeSpan? RefreshInterval => TimeSpan.FromSeconds(1);
 
+	// The refresh button (bottom left) comes with RenderWithSettings.
 	public override void Render(IGraphics graphics) {
+		RenderWithSettings(graphics, Draw);
+	}
+
+	private void Draw(IGraphics graphics) {
 		var theme = graphics.Theme;
 		graphics.Clear(theme.Background);
 
@@ -103,17 +108,19 @@ internal sealed class AutomationStatusView(IServiceRegistry registry, IViewHost 
 	}
 
 	public override void OnPointerMove(PointerEvent pointerEvent) {
+		SettingsPointerMove(pointerEvent);
 		pointer = pointerEvent.Position;
 		Invalidate();
 	}
 
 	public override void OnPointerLeave() {
+		SettingsPointerLeave();
 		pointer = null;
 		Invalidate();
 	}
 
 	public override void OnPointerDown(PointerEvent pointerEvent) {
-		if (pointerEvent.Button != PointerButton.Left) {
+		if (SettingsPointerDown(pointerEvent) || pointerEvent.Button != PointerButton.Left) {
 			return;
 		}
 

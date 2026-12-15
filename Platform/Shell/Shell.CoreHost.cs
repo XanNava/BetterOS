@@ -30,8 +30,17 @@ internal sealed class CoreHost : IAsyncDisposable {
 
 		Assembly assembly;
 
-		await using (var stream = File.OpenRead(coreAssemblyPath)) {
-			assembly = nextContext.LoadFromStream(stream);
+		// From bytes (with the .pdb when present) so nothing in Core's bin
+		// folder stays locked and /rebuild can overwrite it.
+		using (var stream = new MemoryStream(await File.ReadAllBytesAsync(coreAssemblyPath, cancellationToken))) {
+			var symbolsPath = Path.ChangeExtension(coreAssemblyPath, ".pdb");
+
+			if (File.Exists(symbolsPath)) {
+				using var symbols = new MemoryStream(await File.ReadAllBytesAsync(symbolsPath, cancellationToken));
+				assembly = nextContext.LoadFromStream(stream, symbols);
+			} else {
+				assembly = nextContext.LoadFromStream(stream);
+			}
 		}
 
 		var entryPointType = assembly.GetType("Alexander.Core.CoreEntryPoint")
@@ -47,7 +56,7 @@ internal sealed class CoreHost : IAsyncDisposable {
 				BindingFlags.Public | BindingFlags.Static,
 				[typeof(string), typeof(string), typeof(IOutputSink)])
 				?? throw new InvalidOperationException(
-					"CoreEntryPoint.CreateWithOutput(string, string, IOutputSink) was not found.");
+					DescribeMissingMethod(entryPointType, "CreateWithOutput", coreAssemblyPath));
 
 			instance = (IDT)createWithOutput.Invoke(
 				null,
@@ -58,7 +67,7 @@ internal sealed class CoreHost : IAsyncDisposable {
 				BindingFlags.Public | BindingFlags.Static,
 				[typeof(string), typeof(string)])
 				?? throw new InvalidOperationException(
-					"CoreEntryPoint.Create(string, string) was not found.");
+					DescribeMissingMethod(entryPointType, "Create", coreAssemblyPath));
 
 			instance = (IDT)createMethod.Invoke(
 				null,
@@ -104,6 +113,36 @@ internal sealed class CoreHost : IAsyncDisposable {
 			await UnloadContextAsync(context);
 			context = null;
 		}
+	}
+
+	// Says WHY an entry point wasn't found: an old Core build without the
+	// method, or a method whose parameter types come from a different copy
+	// of a shared assembly (Contracts not shared by PluginLoadContext).
+	private static string DescribeMissingMethod(Type entryPointType, string name, string coreAssemblyPath) {
+		var candidates = entryPointType
+			.GetMethods(BindingFlags.Public | BindingFlags.Static)
+			.Where(method => method.Name == name)
+			.ToList();
+
+		if (candidates.Count == 0) {
+			return $"CoreEntryPoint.{name} was not found in {coreAssemblyPath} " +
+				$"(built {File.GetLastWriteTime(coreAssemblyPath):g}). " +
+				"That Core build is out of date - rebuild Alexander.Core.";
+		}
+
+		var details = candidates
+			.SelectMany(method => method.GetParameters())
+			.Where(parameter => parameter.ParameterType.Assembly != typeof(object).Assembly)
+			.Select(parameter => {
+				var type = parameter.ParameterType;
+				var context = System.Runtime.Loader.AssemblyLoadContext.GetLoadContext(type.Assembly)?.Name ?? "?";
+				return $"{type.FullName} from '{type.Assembly.GetName().Name}' (load context '{context}')";
+			});
+
+		return $"CoreEntryPoint.{name} exists but its parameter types don't match the Shell's: " +
+			string.Join("; ", details) +
+			$". The Shell uses '{typeof(IOutputSink).Assembly.GetName().Name}' from the default context - " +
+			"PluginLoadContext must share that assembly with Core.";
 	}
 
 	private static async Task UnloadContextAsync(PluginLoadContext context) {

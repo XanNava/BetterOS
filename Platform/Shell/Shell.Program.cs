@@ -2,6 +2,8 @@ using System.Diagnostics;
 using System.Reflection;
 
 using Alexander.Contracts;
+using Alexander.Hosting;
+using Alexander.Services.Contracts;
 using Alexander.Shell;
 
 using var cancellationSource = new CancellationTokenSource();
@@ -37,6 +39,12 @@ var coreAssemblyPath = Path.Combine(
 	"net8.0",
 	"Alexander.Core.dll");
 
+// Host mode: started by Alexander.Gui with --host. Must come before
+// anything writes to the console - stdout carries the protocol.
+if (HostSession.IsRequested(args)) {
+	return await RunHostModeAsync();
+}
+
 // Shell deliberately has no project reference to Core (that's what lets
 // Core be rebuilt independently), which means an IDE's "build the startup
 // project" won't build Core for you. The very first run - or any run after
@@ -55,7 +63,7 @@ if (!File.Exists(coreAssemblyPath)) {
 
 		Console.WriteLine(
 			"Core failed to build. Fix the errors above, then run again.");
-		return;
+		return 1;
 	}
 
 	Console.WriteLine();
@@ -113,6 +121,20 @@ try {
 			break;
 		}
 
+		// "--api-key" with no value: ask for the key, hidden, so it's never
+		// typed onto the command line (SecretFlags).
+		if (SecretFlags.NeedsPrompt(input)) {
+			var secret = ConsoleSecret.Read("API key (hidden, Enter when done, Esc to cancel): ");
+
+			if (string.IsNullOrWhiteSpace(secret)) {
+				Console.WriteLine("Cancelled - no key entered, nothing changed.");
+				Console.WriteLine();
+				continue;
+			}
+
+			input = SecretFlags.Fill(input, secret);
+		}
+
 		DtResult result;
 
 		try {
@@ -132,7 +154,7 @@ try {
 
 		switch (result.Action) {
 		case DtAction.Exit:
-			return;
+			return 0;
 
 		case DtAction.Rebuild:
 			var reloaded = await RebuildAsync(
@@ -155,7 +177,65 @@ finally {
 	await host.DisposeAsync();
 }
 
-return;
+return 0;
+
+async Task<int> RunHostModeAsync() {
+	await using var session = HostSession.Attach();
+	var coreHost = new CoreHost { Output = session.Output };
+
+	try {
+		try {
+			// Always build in host mode: Shell has no project reference to
+			// Core, so building the Shell (or "dotnet run") never rebuilds
+			// it, and a stale Alexander.Core.dll would load silently. An
+			// up-to-date build is incremental and quick.
+			session.ReportStage(HostStages.Building, "Building Core…");
+
+			if (!await RunDotnetBuildAsync(coreProjectPath, launchFolder, session.Stopping)) {
+				session.ReportStage(
+					HostStages.Failed,
+					"Core failed to build. Fix the errors above, then use Restart.",
+					isError: true);
+				return 1;
+			}
+
+			session.ReportStage(HostStages.Loading, "Loading Core…");
+			await coreHost.LoadAsync(
+				coreAssemblyPath,
+				launchFolder,
+				shellBaseDirectory,
+				session.Stopping);
+		}
+		catch (Exception exception) when (exception is not OperationCanceledException) {
+			session.ReportStage(
+				HostStages.Failed,
+				$"Core failed to load: {exception.Message}",
+				isError: true);
+			return 1;
+		}
+
+		// RunAsync starts Core itself (and again after every rebuild).
+		return await session.RunAsync(coreHost, async (progress, token) => {
+			if (!await RunDotnetBuildAsync(coreProjectPath, launchFolder, token)) {
+				throw new InvalidOperationException("Core failed to build.");
+			}
+
+			progress.Report("Build succeeded. Reloading Core...");
+			await coreHost.SwapAsync(
+				coreAssemblyPath,
+				launchFolder,
+				shellBaseDirectory,
+				token);
+		}, sourceRoot: solutionRoot);
+	}
+	catch (OperationCanceledException) {
+		// The GUI closed or stopped the Shell mid-build.
+		return 0;
+	}
+	finally {
+		await coreHost.DisposeAsync();
+	}
+}
 
 static async Task PrintStartupMessageAsync(
 	CoreHost host,
@@ -231,6 +311,12 @@ static async Task<bool> RunDotnetBuildAsync(
 		Console.WriteLine();
 		return false;
 	}
+
+	// One build at a time across every Shell: each command window has its
+	// own, and with Core reloading by itself they'd all build the same
+	// project at once (and trip over each other's obj files). The others
+	// wait, then build - by then it's up to date, so that's quick.
+	using var buildLock = await CoreBuildLock.AcquireAsync(cancellationToken);
 
 	Console.WriteLine("Running 'dotnet build' on Core...");
 	Console.WriteLine();

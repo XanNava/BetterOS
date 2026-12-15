@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {}
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {}
   },
   "projects": {
-    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
+    "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
+        "projectUniqueName": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
         "projectName": "Alexander.Shared",
-        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
+        "projectPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\Alexander.Shared.csproj",
         "packagesPath": "C:\\Users\\Alexa\\.nuget\\packages\\",
-        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\Alexander\\Platform\\Shared\\obj\\",
+        "outputPath": "C:\\(Work)\\(Sys0)\\Alexander\\Alexander.Prototype\\(WORKING)\\Alexander\\Platform\\Shared\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

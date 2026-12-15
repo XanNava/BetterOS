@@ -2,7 +2,12 @@ using Alexander.Contracts;
 using Alexander.Graphics;
 using Alexander.Services.AI;
 using Alexander.Services.Automation;
+using Alexander.Services.Connections;
+using Alexander.Services.Database;
+using Alexander.Services.Desktop;
 using Alexander.Services.Explorer;
+using Alexander.Services.Nightreign;
+using Alexander.Services.ToolPacks;
 using Alexander.Shared;
 
 using Microsoft.Extensions.DependencyInjection;
@@ -45,11 +50,24 @@ public static class CoreEntryPoint {
 			.AddAlexanderFolderServices()
 			.AddAlexanderAi()
 			.AddAlexanderExplorer()
+			.AddAlexanderDesktop()
+			.AddAlexanderDatabase()
+			.AddAlexanderNightreign()
+			.AddAlexanderConnections()
+			.AddAlexanderToolPacks()
 			.AddAlexanderCommandHandlers();
 
-		// Registered last, so it's what IOutputWriter resolves to.
-		if (output is not null) {
-			services.AddSingleton<IOutputWriter>(new SinkOutputWriter(output));
+		// Registered last, so it's what IOutputWriter resolves to: the
+		// host's writer (GUI sink or console), recorded for .terminal.log.
+		var recorder = new RecordingOutputWriter(
+			output is not null ? new SinkOutputWriter(output) : new ConsoleOutputWriter());
+
+		services.AddSingleton(recorder);
+		services.AddSingleton<IOutputWriter>(recorder);
+
+		// The host's sink, when it can show groups (terminal.group).
+		if (output is IGroupOutputSink groups) {
+			services.AddSingleton(groups);
 		}
 
 		var provider = services.BuildServiceProvider();
@@ -57,10 +75,38 @@ public static class CoreEntryPoint {
 		return new CoreInstance(provider);
 	}
 
-	// Also exposes ISessionInfo and IServiceViewProvider, which a GUI host
-	// discovers with "is" - the console Shell never needs to know.
+	// Also exposes ISessionInfo, IServiceViewProvider and
+	// IServiceWorkerSource, which a GUI host discovers with "is" - the
+	// console Shell never needs to know.
 	private sealed class CoreInstance(ServiceProvider provider)
-		: IDT, ISessionInfo, IServiceViewProvider {
+		: IDT, ISessionInfo, IServiceViewProvider, IServiceWorkerSource, ICommandPlanner, IAiAsker, ICoreCalls {
+
+		private readonly CallDispatcher calls =
+			provider.GetRequiredService<CallDispatcher>();
+
+		public IReadOnlyList<string> CallNames => calls.Names;
+
+		public Task<string?> CallAsync(string name, string? payloadJson, CancellationToken cancellationToken) {
+			return calls.CallAsync(name, payloadJson, cancellationToken);
+		}
+
+		private readonly CommandPlanner planner =
+			provider.GetRequiredService<CommandPlanner>();
+
+		private readonly AiAsker asker =
+			provider.GetRequiredService<AiAsker>();
+
+		public Task<AiAnswer> AskAsync(string prompt, string? input, string folder, CancellationToken cancellationToken) {
+			return asker.AskAsync(prompt, input, folder, cancellationToken);
+		}
+
+		public Task<PlannerInfo> DescribeAsync(string prompt, string folder, CancellationToken cancellationToken) {
+			return planner.DescribeAsync(prompt, folder, cancellationToken);
+		}
+
+		public Task<CommandPlan> PlanAsync(string prompt, string folder, string? profileId, CancellationToken cancellationToken) {
+			return planner.PlanAsync(prompt, folder, profileId, cancellationToken);
+		}
 
 		private readonly CommandLayer commandLayer =
 			provider.GetRequiredService<CommandLayer>();
@@ -74,7 +120,12 @@ public static class CoreEntryPoint {
 		private readonly IServiceViewProvider[] viewProviders =
 			provider.GetServices<IServiceViewProvider>().ToArray();
 
+		private readonly IServiceWorkerSource[] workerSources =
+			provider.GetServices<IServiceWorkerSource>().ToArray();
+
 		public Task<string?> StartAsync(CancellationToken cancellationToken) {
+			// The page reader's receiver listens only once the user has made a token (and only one Shell holds the port).
+			provider.GetRequiredService<PageDataReceiver>().EnsureStarted();
 			return commandLayer.StartAsync(cancellationToken);
 		}
 
@@ -106,6 +157,9 @@ public static class CoreEntryPoint {
 
 			return owner.CreateView(id, host);
 		}
+
+		public IReadOnlyList<ServiceWorkerInfo> Workers =>
+			[.. workerSources.SelectMany(source => source.Workers)];
 
 		// Disposing the ServiceProvider releases the HttpClientFactory's
 		// handlers and anything else IDisposable that DI constructed

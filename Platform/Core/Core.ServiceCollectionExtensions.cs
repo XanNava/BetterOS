@@ -33,9 +33,27 @@ internal static class ServiceCollectionExtensions {
 			provider.GetRequiredService<CurrentFolderState>());
 
 		services.AddSingleton<ActiveLayerState>();
+		services.AddSingleton<SystemShell>();
 		services.AddSingleton<CommandDispatcher>();
 		services.AddSingleton<CommandLayer>();
 		services.AddSingleton<IVersionStore, VersionStore>();
+		services.AddSingleton<UndoHistory>();
+		services.AddSingleton<TerminalLog>();
+		services.AddSingleton<CommandPlanner>();
+		services.AddSingleton<AiAsker>();
+
+		// Named calls (ICoreCalls): one ICallHandler per capability. Adding
+		// one here is all a new panel capability needs - no GUI restart.
+		services.AddSingleton<CallDispatcher>();
+		services.AddSingleton<ICallHandler, ListCallsHandler>();
+		services.AddSingleton<ICallHandler, AskAiCallHandler>();
+		services.AddSingleton<ICallHandler, AiStepCallHandler>();
+		services.AddSingleton<ICallHandler, BudgetCallHandler>();
+		services.AddSingleton<ICallHandler, ChatCallHandler>();
+		services.AddSingleton<ICallHandler, TerminalGroupCallHandler>();
+		services.AddSingleton<ICallHandler, DesktopCallHandler>();
+		services.AddAlexanderDatabaseCalls();
+		services.AddAlexanderConnectionCalls();
 
 		return services;
 	}

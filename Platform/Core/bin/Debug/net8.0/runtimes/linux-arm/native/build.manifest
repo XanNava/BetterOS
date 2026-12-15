@@ -1,0 +1,89 @@
+{
+  "HashType": "SHA256Hash",
+  "Files": [
+    {
+      "Paths": [
+        "build.manifest"
+      ],
+      "Source": "build.manifest",
+      "Hash": ""
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_2.2/manifest.spdx.json"
+      ],
+      "Source": "_manifest/spdx_2.2/manifest.spdx.json",
+      "Hash": "35F9533013EE2F6DF4B0BA79E6683B368AAA2BCDF5191C914FA5618D39EBEB03"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_3.0/manifest.spdx.json.sha256"
+      ],
+      "Source": "_manifest/spdx_3.0/manifest.spdx.json.sha256",
+      "Hash": "3DE4B11B23F0B281175056DD8C829A0D499118686872698C555D8B9C245B4421"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_3.0/manifest.spdx.json"
+      ],
+      "Source": "_manifest/spdx_3.0/manifest.spdx.json",
+      "Hash": "4581C11E4C3D10661CFF5D4215F70BDC05EFBB4B6A61E822179AD59587A6DA36"
+    },
+    {
+      "Paths": [
+        "_manifest/comparison-result.json"
+      ],
+      "Source": "_manifest/comparison-result.json",
+      "Hash": "8EA77AF0E150AB5296922D06B62C3A5738E55B97818C5BDCA7FB245597EB652C"
+    },
+    {
+      "Paths": [
+        "libpsl-native.so"
+      ],
+      "Source": "libpsl-native.so",
+      "Hash": "9ECE8E5DA3DB8E269BCFDFDBB34F29D033A4172BAF1DF2D1861B0999E0D09FC2"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_2.2/manifest.spdx.cose"
+      ],
+      "Source": "_manifest/spdx_2.2/manifest.spdx.cose",
+      "Hash": "A015DF88C711BBCABE379FAFE690CEFBBCCED78CD05416CE7617967774C5CD1B"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_2.2/bsi.cose"
+      ],
+      "Source": "_manifest/spdx_2.2/bsi.cose",
+      "Hash": "AFA4D7D80A0FDEB9BCCC7E791F8AD043427FE2098D6D00754BAA2D55569412E5"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_2.2/manifest.cat"
+      ],
+      "Source": "_manifest/spdx_2.2/manifest.cat",
+      "Hash": "B36D0AEF811D4CA0EDA73A52A88EB4BFF7D4D5A1B5F0AE2F4F8C5BFF6EF0E428"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_2.2/ESRPClientLogs1008203911908.json"
+      ],
+      "Source": "_manifest/spdx_2.2/ESRPClientLogs1008203911908.json",
+      "Hash": "B8A29A7D47E639E9965355B28EB9EEB5D038A6F1D2AF7C717240F20641DB3257"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_2.2/manifest.spdx.json.sha256"
+      ],
+      "Source": "_manifest/spdx_2.2/manifest.spdx.json.sha256",
+      "Hash": "D241C5A2379250017B5F4389CCE305EB652BDC0745661DA7DAAD5BF7A59885DA"
+    },
+    {
+      "Paths": [
+        "_manifest/spdx_2.2/bsi.json"
+      ],
+      "Source": "_manifest/spdx_2.2/bsi.json",
+      "Hash": "DE6B8E55E04C97321CFBA4845F9E1035F0D69EF89D9A2384AECAAAC0CD7D1727"
+    }
+  ]
+}

@@ -46,6 +46,18 @@ public sealed class CommandCatalog {
 			new("--confirm", "Required to actually delete.", IsBoolean: true)
 		], CommandSections.File),
 
+		new("/copy", "Copies a file or folder into the current folder, under a free name if there is one by that name already.", [
+			new("--path", "File or folder to copy (from anywhere).")
+		], CommandSections.File),
+
+		new("/move", "Moves a file or folder into the current folder.", [
+			new("--path", "File or folder to move (from anywhere).")
+		], CommandSections.File),
+
+		new("/undo", "Reverses the last /mkdir, /make, /rm, /copy, /move or /cd.", [
+			new("--list", "Show what can be undone instead, newest first.", IsBoolean: true)
+		], CommandSections.File),
+
 		new("/run", "Runs a file (script or executable) in the current folder.", [
 			new("--path", "File to run."),
 			new("--args", "Optional arguments; quote values containing spaces.")
@@ -123,6 +135,13 @@ public sealed class CommandCatalog {
 			}
 
 			lines.Add("");
+		}
+
+		// Not a catalog entry: everything after the ? is passed to
+		// PowerShell untouched, so there are no flags to describe.
+		if (section is null) {
+			lines.Add("-- system --");
+			lines.Add($"{SystemShell.Prefix}<command>  Runs a system command (PowerShell syntax) in the current folder, e.g. {SystemShell.Prefix}git status");
 		}
 
 		return string.Join(Environment.NewLine, lines).TrimEnd();
