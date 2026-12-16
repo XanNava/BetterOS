@@ -1,4 +1,4 @@
-namespace Alexander.Shell;
+namespace BetterOS.Shell;
 
 // A lock file every Shell takes around "dotnet build" on Core, so two
 // Shells (one per command window) never build it at the same moment. It's
@@ -15,7 +15,7 @@ internal sealed class CoreBuildLock : IDisposable {
 
 	public static string LockPath => Path.Combine(
 		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-		"Alexander", "state", "core-build.lock");
+		"BetterOS", "state", "core-build.lock");
 
 	// Waits its turn (saying so once). After GiveUpAfter it builds anyway
 	// rather than never: a stuck lock is worse than one clash.

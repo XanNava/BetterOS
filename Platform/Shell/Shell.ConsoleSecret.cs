@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Alexander.Shell;
+namespace BetterOS.Shell;
 
 // Reads a secret (an API key) from the console without showing it: each
 // character is a *, Backspace works, Esc cancels (returns null). Pasting

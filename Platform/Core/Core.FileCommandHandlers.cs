@@ -1,7 +1,7 @@
-using Alexander.Contracts;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 public sealed class FileCommandHandlers(
 	CurrentFolderState folderState,
@@ -210,7 +210,7 @@ public sealed class FileCommandHandlers(
 		return DtResult.Continue();
 	}
 
-	// Deleted files are moved to <app data>\Alexander\trash, not erased.
+	// Deleted files are moved to <app data>\BetterOS\trash, not erased.
 	private DtResult Remove(ParsedCommand command) {
 		var target = ResolveWithinCurrentFolder(command.Required("--path"));
 
@@ -219,7 +219,7 @@ public sealed class FileCommandHandlers(
 				$"This deletes {target} - add --confirm to proceed.");
 		}
 
-		// Files go to Alexander's trash folder rather than away for good,
+		// Files go to BetterOS's trash folder rather than away for good,
 		// so /undo can bring them back.
 		if (File.Exists(target)) {
 			var kept = Path.Combine(paths.GlobalRoot, "trash", $"{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}", Path.GetFileName(target));
@@ -267,7 +267,7 @@ public sealed class FileCommandHandlers(
 
 	// Copies a file or folder into the current folder, from anywhere. The copy takes a free name
 	// ("Docs - Copy" when there is a Docs already) - nothing is overwritten. /undo moves the copy to
-	// Alexander's trash, so even a copy that was changed since isn't erased.
+	// BetterOS's trash, so even a copy that was changed since isn't erased.
 	private async Task<DtResult> CopyAsync(
 		ParsedCommand command,
 		CancellationToken cancellationToken) {
@@ -297,7 +297,7 @@ public sealed class FileCommandHandlers(
 			}
 
 			MoveAny(target, TrashPathFor(target));
-			return Task.FromResult($"Moved the copy {target} to Alexander's trash.");
+			return Task.FromResult($"Moved the copy {target} to BetterOS's trash.");
 		});
 
 		output.WriteLine($"Copied {source} to {target}." +
@@ -474,7 +474,7 @@ public sealed class FileCommandHandlers(
 		}
 	}
 
-	// A new place in Alexander's trash for target (as /rm does), its folder made.
+	// A new place in BetterOS's trash for target (as /rm does), its folder made.
 	private string TrashPathFor(string target) {
 		var kept = Path.Combine(paths.GlobalRoot, "trash", $"{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}", Path.GetFileName(target));
 		Directory.CreateDirectory(Path.GetDirectoryName(kept)!);

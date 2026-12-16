@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace Alexander.Services.Contracts;
+namespace BetterOS.Services.Contracts;
 
 // Flags whose value is a secret (an API key). Nothing that records a
 // command - the logs, .terminal.log, the echo, command history - should

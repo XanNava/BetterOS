@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Alexander.Services.AI;
+namespace BetterOS.Services.AI;
 
 // Saved API keys are encrypted with Windows' per-user data protection
 // (DPAPI, CryptProtectData): only this Windows account on this PC can
@@ -13,7 +13,7 @@ public static class KeyProtection {
 	private const string Prefix = "dpapi:";
 
 	// Mixed in so other programs' DPAPI blobs can't be passed off as ours.
-	private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("Alexander.AiClient.ApiKey.v1");
+	private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("BetterOS.AiClient.ApiKey.v1");
 
 	public static bool IsAvailable => OperatingSystem.IsWindows();
 

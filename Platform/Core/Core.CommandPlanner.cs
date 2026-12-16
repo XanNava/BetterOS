@@ -2,19 +2,19 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-using Alexander.Contracts;
-using Alexander.Services.AI;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Services.AI;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
-// ICommandPlanner: a request in, a reviewed list of Alexander commands out.
+// ICommandPlanner: a request in, a reviewed list of BetterOS commands out.
 //
 //   1. Plan   - the request goes to the AI wrapped in a template: the
 //               folder, what's in it, and every command it may use, read
 //               from the live catalog (so a new service layer's commands
 //               are offered with no change here), plus the answer format:
-//               one fenced ```alexander block, one command per line.
+//               one fenced ```betteros block, one command per line.
 //   2. Scan   - only lines in that block count, and only when they start
 //               with an allowed command's identifier; anything else is
 //               "blocked" with the reason, and never reaches the review.
@@ -40,7 +40,7 @@ public sealed partial class CommandPlanner(
 		.Select(layer => $"/{layer.Name}")
 		.ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-	// The catalog's commands the AI may use: Alexander's own, minus those
+	// The catalog's commands the AI may use: BetterOS's own, minus those
 	// that reach outside it or would derail a plan. Each excluded one
 	// says why, which is also what a plan that uses it is told.
 	public IReadOnlyList<CommandDefinition> Allowed =>
@@ -48,8 +48,8 @@ public sealed partial class CommandPlanner(
 
 	public string? Exclusion(string identifier) {
 		return identifier.ToLowerInvariant() switch {
-			"/exec" or "/run" => "it runs an outside program, not one of Alexander's own commands",
-			"/rebuild" or "/exit" or "/quit" => "it controls the Alexander shell itself",
+			"/exec" or "/run" => "it runs an outside program, not one of BetterOS's own commands",
+			"/rebuild" or "/exit" or "/quit" => "it controls the BetterOS shell itself",
 			"/undo" => "undoing is for you to decide",
 			_ when identifier.StartsWith("/ai", StringComparison.OrdinalIgnoreCase) => "it would start another AI request",
 			_ when layerEntries.Contains(identifier) => "it switches command layer, which the commands after it don't expect",
@@ -170,7 +170,7 @@ public sealed partial class CommandPlanner(
 
 	private string PlanTemplate(string folder) {
 		var text = new StringBuilder()
-			.AppendLine("You turn a request into commands for Alexander, a folder-automation shell.")
+			.AppendLine("You turn a request into commands for BetterOS, a folder-automation shell.")
 			.AppendLine($"The commands run one after another, starting in this folder: {folder}")
 			.AppendLine()
 			.AppendLine("What's in it now:")
@@ -192,8 +192,8 @@ public sealed partial class CommandPlanner(
 			.AppendLine("- Write flags as --name=value. Quote values with spaces: --path=\"My folder\".")
 			.AppendLine("- Paths are relative to the folder above, and stay inside it.")
 			.AppendLine("- First say in one or two sentences what the commands will do.")
-			.AppendLine("- Then put every command in ONE fenced block marked alexander, one per line, in the order to run them, e.g.")
-			.AppendLine("```alexander")
+			.AppendLine("- Then put every command in ONE fenced block marked betteros, one per line, in the order to run them, e.g.")
+			.AppendLine("```betteros")
 			.AppendLine("/mkdir --path=notes")
 			.AppendLine("/make --path=notes/todo.txt --content=\"first item\"")
 			.AppendLine("```")
@@ -228,7 +228,7 @@ public sealed partial class CommandPlanner(
 
 	// --- scanning the answer ---------------------------------------------------
 
-	[GeneratedRegex("```alexander[^\\n]*\\n(.*?)```", RegexOptions.Singleline | RegexOptions.IgnoreCase)]
+	[GeneratedRegex("```betteros[^\\n]*\\n(.*?)```", RegexOptions.Singleline | RegexOptions.IgnoreCase)]
 	private static partial Regex CommandBlock();
 
 	// The block's lines; a model that forgot the block still gets its
@@ -260,7 +260,7 @@ public sealed partial class CommandPlanner(
 			.MaxBy(each => each.Text.Length);
 
 		if (definition is null) {
-			return new PlannedCommand(line, null, "blocked", "Not a command in Alexander's catalog, so it isn't run.");
+			return new PlannedCommand(line, null, "blocked", "Not a command in BetterOS's catalog, so it isn't run.");
 		}
 
 		return Exclusion(definition.Text) is { } why

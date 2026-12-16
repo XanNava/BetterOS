@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 // The SQL the database understands - the usual core, case-insensitive:
 //   SELECT [DISTINCT] <expressions | * | t.*> [AS name] [FROM table [alias]

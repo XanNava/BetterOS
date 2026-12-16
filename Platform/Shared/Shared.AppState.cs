@@ -1,4 +1,4 @@
-namespace Alexander.Shared;
+namespace BetterOS.Shared;
 
 public sealed class AppState {
 	public string? CurrentFolder { get; set; }

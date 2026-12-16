@@ -1,8 +1,8 @@
-using Alexander.Contracts;
-using Alexander.Services.Automation;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Services.Automation;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 public sealed class CoreCommandHandlers(
 	CommandCatalog catalog,

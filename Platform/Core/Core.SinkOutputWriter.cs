@@ -1,11 +1,11 @@
 using System.Text;
 
-using Alexander.Contracts;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
-// IOutputWriter for hosts that aren't a console (Alexander.Gui). Registered
+// IOutputWriter for hosts that aren't a console (BetterOS.Gui). Registered
 // by CoreEntryPoint.CreateWithOutput in place of ConsoleOutputWriter, so
 // every command handler and background service writes to the host's sink
 // without knowing it.

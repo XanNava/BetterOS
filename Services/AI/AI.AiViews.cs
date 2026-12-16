@@ -1,11 +1,11 @@
-using Alexander.Graphics;
+using BetterOS.Graphics;
 
-namespace Alexander.Services.AI;
+namespace BetterOS.Services.AI;
 
 // The AI service's windows (service views). The GUI finds them like any
 // service's - View > Service views, and a command window's Views menu -
 // so another AI package adds its own the same way: an IServiceViewProvider
-// registered in its AddAlexander... with "ai.*" ids. Here, one usage window
+// registered in its AddBetterOS... with "ai.*" ids. Here, one usage window
 // per provider: a line in Usage adds another (e.g. OpenAI).
 internal sealed class AiViewProvider(AiPricing pricing, IAiClientStore clients) : IServiceViewProvider {
 	private static readonly (string Id, string Title, string Provider, string ModelPrefix)[] Usage = [
@@ -84,7 +84,7 @@ internal sealed class AiUsageView : ServiceView {
 	// The Claude desktop app's own usage ("59% of 5-hour limit, Resets at
 	// 10:00 AM"), as the GUI last read it from the app's window: it reads it
 	// after each AI request while the app is open and keeps it in
-	// %AppData%\Alexander\claude-app-usage.json (the panels' ClaudeApp). Shown
+	// %AppData%\BetterOS\claude-app-usage.json (the panels' ClaudeApp). Shown
 	// under the chart; nothing is shown until there's a reading.
 	private (string Text, double? Percent, DateTimeOffset At)? appUsage;
 
@@ -136,11 +136,11 @@ internal sealed class AiUsageView : ServiceView {
 	private bool printHot;
 	private (string Text, bool Failed, DateTime Until)? printNote;
 
-	// Alexander's windows are kept out of screen captures (the GUI's
+	// BetterOS's windows are kept out of screen captures (the GUI's
 	// CaptureGuard), so this is how the usage gets onto paper or into a PDF:
 	// the same figures as a plain page (light, whatever the theme), opened in
 	// the default browser with its print dialog up. The page is a file in
-	// %TEMP%\Alexander\print (the last day's are kept); nothing is sent anywhere.
+	// %TEMP%\BetterOS\print (the last day's are kept); nothing is sent anywhere.
 	private void Print() {
 		if (data is not { } snapshot) {
 			return;
@@ -152,7 +152,7 @@ internal sealed class AiUsageView : ServiceView {
 
 		_ = Task.Run(() => {
 			try {
-				var folder = Path.Combine(Path.GetTempPath(), "Alexander", "print");
+				var folder = Path.Combine(Path.GetTempPath(), "BetterOS", "print");
 				Directory.CreateDirectory(folder);
 
 				foreach (var old in Directory.EnumerateFiles(folder, "*.html")) {
@@ -205,7 +205,7 @@ internal sealed class AiUsageView : ServiceView {
 			.Append("</style></head><body>");
 
 		page.Append("<h1>").Append(E(title)).Append("</h1>");
-		page.Append("<p class=\"muted\">Printed from Alexander on ").Append(E(DateTime.Now.ToString("ddd yyyy-MM-dd HH:mm", invariant))).Append("</p>");
+		page.Append("<p class=\"muted\">Printed from BetterOS on ").Append(E(DateTime.Now.ToString("ddd yyyy-MM-dd HH:mm", invariant))).Append("</p>");
 
 		void Bar(double fraction) {
 			page.Append("<div class=\"bar\"><i style=\"width:").Append(N(Math.Clamp(fraction, 0, 1) * 100)).Append("%\"></i></div>");

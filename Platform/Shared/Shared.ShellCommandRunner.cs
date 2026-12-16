@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Alexander.Shared;
+namespace BetterOS.Shared;
 
 public sealed record CommandResult(int ExitCode);
 

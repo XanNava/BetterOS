@@ -1,4 +1,4 @@
-# Alexander.Core
+# BetterOS.Core
 
 The command layer and everything the Shell hands over to it: it parses a line, finds the command, runs it, logs it, and
 answers panels' named calls. The Shell loads it from bytes into a collectible load context and can throw it away and load
@@ -6,27 +6,27 @@ a newer build while it runs (`/rebuild --confirm`).
 
 | | |
 |---|---|
-| Project file | `Alexander.Core.csproj` (net8.0; assembly and namespace `Alexander.Core`) |
-| References | `Alexander.Service` (Services), `Alexander.Contracts`, `Alexander.Shared`, `Alexander.Graphics` |
+| Project file | `BetterOS.Core.csproj` (net8.0; assembly and namespace `BetterOS.Core`) |
+| References | `BetterOS.Service` (Services), `BetterOS.Contracts`, `BetterOS.Shared`, `BetterOS.Graphics` |
 | Packages | `Microsoft.Extensions.DependencyInjection` and `.Http` 8.0.0, `Microsoft.PowerShell.SDK` 7.4.22 |
 | Level | 2, implementation |
-| Loaded by | `Alexander.Shell`, from `Platform\Core\bin\<Debug or Release>\net8.0\Alexander.Core.dll`, one `PluginLoadContext` per generation |
+| Loaded by | `BetterOS.Shell`, from `Platform\Core\bin\<Debug or Release>\net8.0\BetterOS.Core.dll`, one `PluginLoadContext` per generation |
 | Changing it costs | a Core reload (`/rebuild --confirm`, or the Shell's own watcher does it on a save); in the GUI the Shells also restart by themselves once they are idle |
 
-`CopyLocalLockFileAssemblies` is on so every dependency lands beside `Alexander.Core.dll`: the plugin context resolves
-siblings from that folder, not from the Shell's. The csproj comments still use older names (`Alexander.Platform.Core`,
-`Alexander.Capabilities`); the names above are the ones the code and the Shell use.
+`CopyLocalLockFileAssemblies` is on so every dependency lands beside `BetterOS.Core.dll`: the plugin context resolves
+siblings from that folder, not from the Shell's. The csproj comments still use older names (`BetterOS.Platform.Core`,
+`BetterOS.Capabilities`); the names above are the ones the code and the Shell use.
 
 ## The entry point
 
-The Shell finds `Alexander.Core.CoreEntryPoint` by name and calls one of two static methods, also by name (that is why
+The Shell finds `BetterOS.Core.CoreEntryPoint` by name and calls one of two static methods, also by name (that is why
 the second is not an overload):
 
 - `Create(launchFolder, shellBaseDirectory)`: output goes to the console.
 - `CreateWithOutput(launchFolder, shellBaseDirectory, IOutputSink)`: output goes to the host, as in the GUI.
 
-Both build a DI container (`AddAlexanderShared`, `AddAlexanderCore`, then one `AddAlexander...` per service, then
-`AddAlexanderCommandHandlers`), register the output writer last so it is what `IOutputWriter` resolves to, and return a
+Both build a DI container (`AddBetterOSShared`, `AddBetterOSCore`, then one `AddBetterOS...` per service, then
+`AddBetterOSCommandHandlers`), register the output writer last so it is what `IOutputWriter` resolves to, and return a
 `CoreInstance`. That is an `IDT` that also implements `ISessionInfo`, `IServiceViewProvider`, `IServiceWorkerSource`,
 `ICommandPlanner`, `IAiAsker` and `ICoreCalls`, which a host discovers with `is`.
 
@@ -44,7 +44,7 @@ Shell: IDT.HandleInputAsync(line)
   layer's commands, and text that is no command goes to its `HandleTextAsync`. `/exit` hands control back.
 - Flags are checked against the `CommandDefinition` before the handler sees them: an unknown flag, or a bare flag the
   definition didn't mark boolean, is refused with a message rather than ignored.
-- Every command is logged to `%AppData%\Alexander\state\logs.txt` (secret flags redacted) and, with its output, appended
+- Every command is logged to `%AppData%\BetterOS\state\logs.txt` (secret flags redacted) and, with its output, appended
   to `.terminal.log` in the folder it ran in (`TerminalLog`). A folder that can't be written to still runs commands; it
   just has no log.
 - File changes made by commands can be undone with `/undo` (`/mkdir`, `/make`, `/rm`, `/copy`, `/move`, `/cd`;
@@ -91,9 +91,9 @@ returns whatever is registered right now.
 
 | To add | Do this | Reloads by itself |
 |---|---|---|
-| a named call | a class `XCallHandler : ICallHandler` with `Name` and `HandleAsync`, registered in `AddAlexanderCore` | yes |
-| a built-in command | an entry in `CommandCatalog`, a handler in a class implementing `ICommandHandler` (`HandledCommands` must name it), registered in `AddAlexanderCommandHandlers`. A catalog entry with no handler is caught when Core loads | yes |
-| a service's commands | in the service: an `IServiceCommandLayer` registered by its `AddAlexander...`; in Core: one line in `CoreEntryPoint.Build` | yes |
+| a named call | a class `XCallHandler : ICallHandler` with `Name` and `HandleAsync`, registered in `AddBetterOSCore` | yes |
+| a built-in command | an entry in `CommandCatalog`, a handler in a class implementing `ICommandHandler` (`HandledCommands` must name it), registered in `AddBetterOSCommandHandlers`. A catalog entry with no handler is caught when Core loads | yes |
+| a service's commands | in the service: an `IServiceCommandLayer` registered by its `AddBetterOS...`; in Core: one line in `CoreEntryPoint.Build` | yes |
 
 ## Things to know
 

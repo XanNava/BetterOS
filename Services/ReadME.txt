@@ -2,7 +2,7 @@ Everything between Core and the services goes through one interface, IServiceCom
 
 Core and the services touch in five places.
 
-1. Registration: Core.CoreEntryPoint.cs. Create() calls .AddAlexanderFolderServices() and .AddAlexanderAi(). Both are extension methods defined in the services themselves (Automation.ServiceCollectionExtensions.cs and AI.ServiceCollectionExtensions.cs). Each one registers its own internals plus one IServiceCommandLayer. This is the only place Core names a specific service.
+1. Registration: Core.CoreEntryPoint.cs. Create() calls .AddBetterOSFolderServices() and .AddBetterOSAi(). Both are extension methods defined in the services themselves (Automation.ServiceCollectionExtensions.cs and AI.ServiceCollectionExtensions.cs). Each one registers its own internals plus one IServiceCommandLayer. This is the only place Core names a specific service.
 
 (see ServiceContractExample.png)
 
@@ -23,8 +23,8 @@ The one shortcut: free text typed inside a layer goes straight from CommandLayer
 4. Calls from the services back up: through contracts only. Services never reference Core. They see:
 
 the current folder through ICurrentFolder, which Core's CurrentFolderState implements;
-output and state through IOutputWriter and IStateStore from Alexander.Shared;
-DtResult from Alexander.Contracts, which they return.
+output and state through IOutputWriter and IStateStore from BetterOS.Shared;
+DtResult from BetterOS.Contracts, which they return.
 
 5. Control transfer: Core.ActiveLayerState.cs. This one object holds "which layer has control":
 

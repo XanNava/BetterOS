@@ -1,12 +1,12 @@
 using System.Text;
 using System.Threading.Channels;
 
-using Alexander.Contracts;
-using Alexander.Graphics;
-using Alexander.Hosting;
-using Alexander.Services.Contracts;
+using BetterOS.Contracts;
+using BetterOS.Graphics;
+using BetterOS.Hosting;
+using BetterOS.Services.Contracts;
 
-namespace Alexander.Shell;
+namespace BetterOS.Shell;
 
 internal sealed partial class HostSession
 {

@@ -1,4 +1,4 @@
-namespace Alexander.Graphics;
+namespace BetterOS.Graphics;
 
 // Small immediate-mode helpers so every service doesn't reinvent buttons
 // and text trimming. Lay out in Render, draw, keep the instances around

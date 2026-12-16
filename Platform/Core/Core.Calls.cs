@@ -1,13 +1,13 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-using Alexander.Contracts;
+using BetterOS.Contracts;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // One named call (ICoreCalls): JSON in, JSON out. To add a capability the
 // GUI's panels can use, write one of these and register it in
-// AddAlexanderCore - Core rebuilds with /rebuild, so nothing else (the
+// AddBetterOSCore - Core rebuilds with /rebuild, so nothing else (the
 // protocol, the Shell, the GUI) changes or restarts.
 internal interface ICallHandler {
 	string Name { get; }
@@ -68,7 +68,7 @@ internal sealed class ListCallsHandler(IServiceProvider services) : ICallHandler
 // "ai.budget" {set?: dollars} -> where the AI budget stands: {max, spent,
 // remaining, today, maxPerDay, since, fraction, exhausted, text, exitCode}.
 // exitCode is 1 once it's used up, so a worker's Call step checking it fails.
-internal sealed class BudgetCallHandler(Alexander.Services.AI.AiPricing pricing) : ICallHandler {
+internal sealed class BudgetCallHandler(BetterOS.Services.AI.AiPricing pricing) : ICallHandler {
 	private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
 	public string Name => "ai.budget";
@@ -103,9 +103,9 @@ internal sealed class BudgetCallHandler(Alexander.Services.AI.AiPricing pricing)
 // sizes) as context - the AI can't read the files themselves. Held to the
 // usual limits and the budget, checked against an estimate first.
 internal sealed class ChatCallHandler(
-	Alexander.Services.AI.IAiClient ai,
-	Alexander.Services.AI.IAiClientStore clients,
-	Alexander.Services.AI.AiPricing pricing,
+	BetterOS.Services.AI.IAiClient ai,
+	BetterOS.Services.AI.IAiClientStore clients,
+	BetterOS.Services.AI.AiPricing pricing,
 	CurrentFolderState folderState) : ICallHandler {
 
 	private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -121,7 +121,7 @@ internal sealed class ChatCallHandler(
 
 		var messages = (payload["messages"] as JsonArray ?? [])
 			.OfType<JsonObject>()
-			.Select(item => new Alexander.Services.AI.ChatMessage(
+			.Select(item => new BetterOS.Services.AI.ChatMessage(
 				CallDispatcher.Text(item, "role") == "assistant" ? "assistant" : "user",
 				CallDispatcher.Text(item, "text") ?? ""))
 			.Where(message => message.Content.Length > 0)
@@ -138,8 +138,8 @@ internal sealed class ChatCallHandler(
 		var estimate = await pricing.CostAsync(profile.Model, inputEstimate, AssumedOutput, cancellationToken);
 
 		if ((await pricing.LimitsAsync(cancellationToken)).MaxPerRequest is { } cap && estimate is { } cost && cost > cap) {
-			throw new Alexander.Services.AI.AiLimitException(
-				$"This message is estimated at {Alexander.Services.AI.AiPricing.Money(cost)}, over your per-request limit of {Alexander.Services.AI.AiPricing.Money(cap)}. Nothing was sent.");
+			throw new BetterOS.Services.AI.AiLimitException(
+				$"This message is estimated at {BetterOS.Services.AI.AiPricing.Money(cost)}, over your per-request limit of {BetterOS.Services.AI.AiPricing.Money(cap)}. Nothing was sent.");
 		}
 
 		await pricing.EnforceBudgetAsync(estimate, cancellationToken);
@@ -163,7 +163,7 @@ internal sealed class ChatCallHandler(
 	// Who it is, and what's in the folder: folders, then files with sizes.
 	private static string SystemPrompt(string folder) {
 		var prompt = new System.Text.StringBuilder()
-			.AppendLine("You are the AI assistant in Alexander, a folder-automation tool, talking with its user about one folder.")
+			.AppendLine("You are the AI assistant in BetterOS, a folder-automation tool, talking with its user about one folder.")
 			.AppendLine("Be concise and practical. You can't open or change files; you see their names and sizes below.")
 			.AppendLine("When you need something only the user knows, ask for it plainly.")
 			.AppendLine()
@@ -210,7 +210,7 @@ internal sealed class AiStepCallHandler(AiAsker asker, CurrentFolderState folder
 
 		var turns = (payload["messages"] as JsonArray ?? [])
 			.OfType<JsonObject>()
-			.Select(item => new Alexander.Services.AI.ChatMessage(
+			.Select(item => new BetterOS.Services.AI.ChatMessage(
 				CallDispatcher.Text(item, "role") == "assistant" ? "assistant" : "user",
 				CallDispatcher.Text(item, "text") ?? ""))
 			.ToList();

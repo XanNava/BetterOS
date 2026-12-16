@@ -3,14 +3,14 @@
   <!--
     The shared graphics library. Deliberately UI-framework-neutral: services
     draw against IGraphics without referencing WPF, and the GUI supplies the
-    WPF implementation. Referenced by Alexander.Service, Alexander.Core and
-    Alexander.Gui.
+    WPF implementation. Referenced by BetterOS.Service, BetterOS.Core and
+    BetterOS.Gui.
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>Alexander.Graphics</RootNamespace>
+    <RootNamespace>BetterOS.Graphics</RootNamespace>
   </PropertyGroup>
 
 </Project>

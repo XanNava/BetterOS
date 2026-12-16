@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json.Nodes;
 
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 // The database as JSON in, JSON out: what the Core's "db.*" calls are (Core.DatabaseCalls
 // registers one handler per name here). Every call takes "file" - a path, or a name that

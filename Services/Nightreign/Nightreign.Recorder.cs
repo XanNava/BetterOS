@@ -3,12 +3,12 @@ using System.Globalization;
 using System.IO.Compression;
 using System.Text.Json;
 
-using Alexander.Shared;
+using BetterOS.Shared;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // What's recorded: the size of the application's window (both even) and how
-// often a frame is made. Root: where recordings go (null: Videos\Alexander).
+// often a frame is made. Root: where recordings go (null: Videos\BetterOS).
 public sealed record RecordingFormat(
 	string Application, int Width, int Height, double FramesPerSecond, string? Root = null);
 
@@ -29,7 +29,7 @@ public static class RecordingFiles {
 
 	public const string Playlist = "stream.m3u8";
 
-	public static string DefaultRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "Alexander");
+	public static string DefaultRoot => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "BetterOS");
 
 	public static string RootOf(string? configured) => string.IsNullOrWhiteSpace(configured) ? DefaultRoot : configured;
 }

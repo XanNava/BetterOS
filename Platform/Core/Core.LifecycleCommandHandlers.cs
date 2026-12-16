@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BetterOS.Contracts;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 public sealed class LifecycleCommandHandlers(ActiveLayerState activeLayer) : ICommandHandler {
 	public IReadOnlyList<string> HandledCommands { get; } =
@@ -13,7 +13,7 @@ public sealed class LifecycleCommandHandlers(ActiveLayerState activeLayer) : ICo
 		return command.Text switch {
 			"/rebuild" => Task.FromResult(Rebuild(command)),
 			"/exit" => Task.FromResult(Exit()),
-			"/quit" => Task.FromResult(DtResult.Exit("Closing Alexander.")),
+			"/quit" => Task.FromResult(DtResult.Exit("Closing BetterOS.")),
 			_ => throw new InvalidOperationException(
 				$"LifecycleCommandHandlers cannot handle '{command.Text}'.")
 		};
@@ -27,7 +27,7 @@ public sealed class LifecycleCommandHandlers(ActiveLayerState activeLayer) : ICo
 			return DtResult.Continue($"Left the {layer.Name} layer.");
 		}
 
-		return DtResult.Exit("Closing Alexander.");
+		return DtResult.Exit("Closing BetterOS.");
 	}
 
 	private static DtResult Rebuild(ParsedCommand command) {

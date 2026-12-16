@@ -6,7 +6,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 // The database file: JSON, one object. Tables hold their columns and their
 // rows, each row as one line ({"id":3,"name":"Ann",...}) so a diff of the
@@ -202,7 +202,7 @@ public static class DbFile {
 		}
 
 		if ((string?)root["format"] != Format) {
-			throw new DatabaseException($"That isn't an Alexander database file{where}.");
+			throw new DatabaseException($"That isn't an BetterOS database file{where}.");
 		}
 
 		var db = new DbDatabase {
@@ -478,7 +478,7 @@ public sealed partial class DatabaseService(string root) {
 
 		try {
 			var hash = Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes(path.ToLowerInvariant())))[..16];
-			mutex = new Mutex(false, "Alexander.Database." + hash);
+			mutex = new Mutex(false, "BetterOS.Database." + hash);
 
 			bool taken;
 
@@ -491,7 +491,7 @@ public sealed partial class DatabaseService(string root) {
 
 			if (!taken) {
 				mutex.Dispose();
-				throw new DatabaseException("Another Alexander window has been changing this database for a while: try again in a moment.");
+				throw new DatabaseException("Another BetterOS window has been changing this database for a while: try again in a moment.");
 			}
 
 			return new Release(mutex);

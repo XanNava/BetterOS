@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // The file tools an AI step can use (Anthropic tool use), only inside the
 // step's folders (roots): the worker's folder, folder variables, and
@@ -16,7 +16,7 @@ namespace Alexander.Core;
 // - Permissions (AiFilePermissions; unsafe mode = all) say where it may
 //   create, overwrite, edit, rename, move and delete: inside AI folders
 //   (internal: folders AI steps made, marked with MarkerName) and/or
-//   anywhere else (external). Each change is backed up first (Alexander's
+//   anywhere else (external). Each change is backed up first (BetterOS's
 //   trash folder), so it can be put back.
 // - Running: run a command line in one of the folders (builds, tests, git).
 //   Not undoable.
@@ -209,7 +209,7 @@ internal sealed partial class AiFileTools(IReadOnlyList<string> roots, AiFilePer
 
 		if (may.Delete.Any) {
 			tools.Add(Tool("delete_path",
-				$"Deletes a file or folder (with everything in it). It goes to Alexander's trash folder, so the user can get it back. Allowed {may.Delete.Describe()}.",
+				$"Deletes a file or folder (with everything in it). It goes to BetterOS's trash folder, so the user can get it back. Allowed {may.Delete.Describe()}.",
 				new JsonObject {
 					["path"] = Property("string", "The file or folder to delete.")
 				}, "path"));
@@ -324,12 +324,12 @@ internal sealed partial class AiFileTools(IReadOnlyList<string> roots, AiFilePer
 	}
 
 	private static void CheckWritable(string full) {
-		if (full.Split(Path.DirectorySeparatorChar).Any(part => part is ".git" or ".vs" or ".alexander")) {
-			throw new ArgumentException($"{full} is inside a tool's own folder (.git, .vs, .alexander) - nothing is written there.");
+		if (full.Split(Path.DirectorySeparatorChar).Any(part => part is ".git" or ".vs" or ".betteros" or ".alexander")) {
+			throw new ArgumentException($"{full} is inside a tool's own folder (.git, .vs, .betteros) - nothing is written there.");
 		}
 
 		if (Path.GetFileName(full).Equals(MarkerName, StringComparison.OrdinalIgnoreCase)) {
-			throw new ArgumentException($"{full} is Alexander's mark for an AI folder - it's left alone.");
+			throw new ArgumentException($"{full} is BetterOS's mark for an AI folder - it's left alone.");
 		}
 	}
 
@@ -484,7 +484,7 @@ internal sealed partial class AiFileTools(IReadOnlyList<string> roots, AiFilePer
 	// Writes the mark into a folder this step just made.
 	private static void MarkAiFolder(string folder) {
 		var marker = Path.Combine(folder, MarkerName);
-		File.WriteAllText(marker, $"An AI folder: made by an Alexander AI step on {DateTime.Now:yyyy-MM-dd HH:mm}. Everything in it counts as internal for AI step permissions.\n");
+		File.WriteAllText(marker, $"An AI folder: made by an BetterOS AI step on {DateTime.Now:yyyy-MM-dd HH:mm}. Everything in it counts as internal for AI step permissions.\n");
 		File.SetAttributes(marker, File.GetAttributes(marker) | FileAttributes.Hidden);
 	}
 
@@ -502,7 +502,7 @@ internal sealed partial class AiFileTools(IReadOnlyList<string> roots, AiFilePer
 
 		if (path.EndsWith(".wrk", StringComparison.OrdinalIgnoreCase)
 			|| (Directory.Exists(path) && Directory.EnumerateFiles(path, "*.wrk", SearchOption.AllDirectories).Any())) {
-			throw new ArgumentException($"{Short(path)} is or holds a worker file (.wrk) - Alexander keeps those; change them in the Worker window.");
+			throw new ArgumentException($"{Short(path)} is or holds a worker file (.wrk) - BetterOS keeps those; change them in the Worker window.");
 		}
 
 		var inside = IsInternal(path);

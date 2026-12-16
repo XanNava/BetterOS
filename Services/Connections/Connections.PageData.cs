@@ -7,9 +7,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-namespace Alexander.Services.Connections;
+namespace BetterOS.Services.Connections;
 
-// The page reader's Alexander side. A small Chrome extension (Alexander.UI.Browser\page-reader) reads the page the user
+// The page reader's BetterOS side. A small Chrome extension (BetterOS.UI.Browser\page-reader) reads the page the user
 // has open - a bank, a utility - keeps only a whitelist of fields (balances, recent transactions, an amount due ...) and
 // posts them here, to 127.0.0.1 only. This file is what stands between that post and anything stored:
 //   * PageDataReceiver: a tiny HTTP server on 127.0.0.1 (fixed port, ConnectionConfig.PagePort). Off until the user makes
@@ -18,7 +18,7 @@ namespace Alexander.Services.Connections;
 //     rate-limits (and pauses after bad tokens).
 //   * PageDataFilter: whatever arrives is cut down AGAIN to the whitelist of its profile - unknown keys dropped, text
 //     clipped, anything shaped like an account / routing / card number masked to its last 4, e-mails and phone numbers
-//     removed - so even a changed or hostile extension cannot make Alexander keep more than the whitelist.
+//     removed - so even a changed or hostile extension cannot make BetterOS keep more than the whitelist.
 //   * PageDataStore: the result, encrypted for this Windows account (ConnectionVault), with an expiry (a few days by
 //     default) after which it is deleted; the Services tab has a button that deletes it now.
 // Read-only throughout: nothing here ever clicks, submits, transfers or pays; there is no call that sends anything out.
@@ -464,7 +464,7 @@ public sealed class PageDataReceiver(ConnectionConfig config, PageDataToken toke
 			}
 			catch (SocketException exception) {
 				LastError = exception.SocketErrorCode == SocketError.AddressAlreadyInUse
-					? $"Port {config.PagePort} is held by another Alexander Shell (or another program); trying again."
+					? $"Port {config.PagePort} is held by another BetterOS Shell (or another program); trying again."
 					: $"Can't listen on 127.0.0.1:{config.PagePort}: {exception.Message}";
 			}
 			catch (ObjectDisposedException) {
@@ -584,11 +584,11 @@ public sealed class PageDataReceiver(ConnectionConfig config, PageDataToken toke
 				}
 			}
 
-			return (401, Error("The token is wrong or has been replaced: paste Alexander's current one into the extension."));
+			return (401, Error("The token is wrong or has been replaced: paste BetterOS's current one into the extension."));
 		}
 
 		if (request.Method == "GET" && request.Path == "/v1/ping") {
-			return (200, new JsonObject { ["ok"] = true, ["app"] = "Alexander", ["profiles"] = new JsonArray([.. PageProfiles.All.Select(profile => (JsonNode?)JsonValue.Create(profile.Id))]) });
+			return (200, new JsonObject { ["ok"] = true, ["app"] = "BetterOS", ["profiles"] = new JsonArray([.. PageProfiles.All.Select(profile => (JsonNode?)JsonValue.Create(profile.Id))]) });
 		}
 
 		if (request.Method == "POST" && request.Path == "/v1/page") {

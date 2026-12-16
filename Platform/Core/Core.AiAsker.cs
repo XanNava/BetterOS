@@ -1,21 +1,21 @@
 using System.Text;
 
-using Alexander.Contracts;
-using Alexander.Services.AI;
+using BetterOS.Contracts;
+using BetterOS.Services.AI;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // IAiAsker: a Worker's AI step. The instruction goes to the default AI
 // client with a short system prompt saying it's one step of a pipeline,
 // plus the previous step's output when it was piped in. The per-request
 // limit is checked against an estimate first; the daily limit and the
 // provider's own limits are checked by AiClient before sending.
-public sealed class AiAsker(IAiClient ai, IAiClientStore clients, AiPricing pricing, UndoHistory undo, Alexander.Shared.AppPaths paths) : IAiAsker {
+public sealed class AiAsker(IAiClient ai, IAiClientStore clients, AiPricing pricing, UndoHistory undo, BetterOS.Shared.AppPaths paths) : IAiAsker {
 	// For the estimate before sending; answers are usually short.
 	private const int AssumedOutput = 800;
 
 	private const string SystemPrompt =
-		"You are one step in a command pipeline run by Alexander, a folder-automation tool. " +
+		"You are one step in a command pipeline run by BetterOS, a folder-automation tool. " +
 		"Do what the instruction asks and answer with just the result, as plain text: no preamble, " +
 		"and no Markdown unless the instruction asks for it. When input from the previous step is " +
 		"given, work from it. Your answer may be passed on to the next step. The user may reply " +
@@ -238,7 +238,7 @@ public sealed class AiAsker(IAiClient ai, IAiClientStore clients, AiPricing pric
 		var text = new StringBuilder()
 			.Append($"(The AI stopped after {rounds} round{(rounds == 1 ? "" : "s")} without writing its answer")
 			.Append(stopReason == "max_tokens" ? ", out of tokens" : "")
-			.AppendLine(" - Alexander wrote this from what it did.)")
+			.AppendLine(" - BetterOS wrote this from what it did.)")
 			.AppendLine();
 
 		if (did.Count > 0) {

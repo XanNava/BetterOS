@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 // A small shop - Suppliers, Products, Customers, Orders, OrderItems - to try
 // the database panel on (the same every time). Orders point at Customers,

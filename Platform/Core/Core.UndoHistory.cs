@@ -1,4 +1,4 @@
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // What /undo reverses: one step per command that changed something
 // (/mkdir, /make, /rm, /copy, /move, /cd), newest last. Lives as long as this Core

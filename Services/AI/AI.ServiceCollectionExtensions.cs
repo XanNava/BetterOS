@@ -1,13 +1,13 @@
-using Alexander.Services.Contracts;
+using BetterOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Services.AI;
+namespace BetterOS.Services.AI;
 
 // Everything the AI service needs, registered by the service itself so
-// Core only has to call AddAlexanderAi().
+// Core only has to call AddBetterOSAi().
 public static class AiServiceCollectionExtensions {
-	public static IServiceCollection AddAlexanderAi(
+	public static IServiceCollection AddBetterOSAi(
 		this IServiceCollection services) {
 
 		services
@@ -34,7 +34,7 @@ public static class AiServiceCollectionExtensions {
 
 		// The same for its windows: the GUI lists every IServiceViewProvider's
 		// views (View > Service views) - "Claude API usage" here.
-		services.AddSingleton<Alexander.Graphics.IServiceViewProvider, AiViewProvider>();
+		services.AddSingleton<BetterOS.Graphics.IServiceViewProvider, AiViewProvider>();
 
 		return services;
 	}

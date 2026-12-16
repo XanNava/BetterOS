@@ -1,4 +1,4 @@
-namespace Alexander.Services.Automation;
+namespace BetterOS.Services.Automation;
 
 public enum ServiceStatus {
 	Stopped,
@@ -10,7 +10,7 @@ public enum ServiceStatus {
 
 // One saved automation: a name, which folder it operates on, what kind
 // it is, and what to run. Persisted as JSON inside that folder (see
-// Alexander.Platform.Shared.AppPaths.ServicesFolder) so "services can be created
+// BetterOS.Platform.Shared.AppPaths.ServicesFolder) so "services can be created
 // in a folder, and run from a folder" is literal - the definition travels
 // with the folder itself (e.g. checked into source control alongside a
 // project) rather than being tracked in some separate central registry.

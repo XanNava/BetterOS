@@ -3,9 +3,9 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 
-using Alexander.Shared;
+using BetterOS.Shared;
 
-namespace Alexander.Services.AI;
+namespace BetterOS.Services.AI;
 
 public sealed class OpenAiResponsesProvider(
 	IHttpClientFactory httpClientFactory) : IAiProvider {
@@ -584,7 +584,7 @@ public static class AiHttp {
 					? "set in this process."
 					: "NOT set in this process - that's likely the problem. " +
 						"Setting it in another terminal doesn't reach an " +
-						"already-running Alexander.");
+						"already-running BetterOS.");
 		}
 
 		if (!string.IsNullOrWhiteSpace(profile.ApiKey)) {

@@ -1,12 +1,12 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Alexander.Services.Explorer;
+namespace BetterOS.Services.Explorer;
 
 // Rules for where a folder opens, the state remembered between runs, and
 // where both are stored. Unchanged from the standalone ExplorerManager
 // apart from names (Config -> ExplorerConfig, ...) and logging, which now
-// goes to Alexander's app log instead of manager.log.
+// goes to BetterOS's app log instead of manager.log.
 
 internal enum OpenMode { Tab, Navigate, NewWindow }
 
@@ -127,7 +127,7 @@ internal static class ExplorerStore {
 		Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) },
 	};
 
-	// Set once by ExplorerHost to Alexander's IAppLog. Messages are
+	// Set once by ExplorerHost to BetterOS's IAppLog. Messages are
 	// dropped until then - logging must never crash anything.
 	public static Action<string>? LogSink { get; set; }
 

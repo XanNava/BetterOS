@@ -1,14 +1,14 @@
-using Alexander.Services.Contracts;
+using BetterOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Services.ToolPacks;
+namespace BetterOS.Services.ToolPacks;
 
 // Everything tool packs need, registered by the service itself so Core
-// only has to call AddAlexanderToolPacks(). Core's SystemShell reads
+// only has to call AddBetterOSToolPacks(). Core's SystemShell reads
 // IToolPackStore for "?" completion.
 public static class ToolPackServiceCollectionExtensions {
-	public static IServiceCollection AddAlexanderToolPacks(
+	public static IServiceCollection AddBetterOSToolPacks(
 		this IServiceCollection services) {
 
 		services.AddSingleton<IToolPackStore, ToolPackStore>();

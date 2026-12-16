@@ -1,10 +1,10 @@
-# Alexander Software License
+# BetterOS Software License
 
 **License Version 1.0 · Effective 2026-11-27**
 
 > ## READ THIS BEFORE YOU USE THE SOFTWARE
 >
-> Alexander is **proprietary, source-available software. It is not open source.**
+> BetterOS is **proprietary, source-available software. It is not open source.**
 > You may *look at* the code to decide whether you want a license, but you may
 > not *use* it until you have asked for a license, been granted one, and paid
 > for it. By installing, running, copying or otherwise using the Software you
@@ -26,8 +26,8 @@
 
 ## 1. Definitions
 
-1.1 **"Software"** means the Alexander software published by the Licensor, including
-the `Alexander` and `Alexander.GUI` repositories and all of their source code,
+1.1 **"Software"** means the BetterOS software published by the Licensor, including
+the `BetterOS` and `BetterOS.GUI` repositories and all of their source code,
 binaries, documentation, assets and configuration, in every version.
 
 1.2 **"Licensor"** means [LICENSOR LEGAL NAME] (GitHub: XanNava), and its successors

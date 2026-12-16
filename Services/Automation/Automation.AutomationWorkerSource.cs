@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BetterOS.Contracts;
 
-namespace Alexander.Services.Automation;
+namespace BetterOS.Services.Automation;
 
 // The running folder services, for hosts that list service workers (the
 // GUI's Services panel).

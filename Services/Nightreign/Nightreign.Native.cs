@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // user32 and the few Direct3D 11 / DXGI calls the capture needs, made
 // straight through the COM vtables (slot numbers from d3d11.h / dxgi.h /

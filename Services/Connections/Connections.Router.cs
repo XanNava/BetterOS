@@ -7,16 +7,16 @@ using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Services.Connections;
+namespace BetterOS.Services.Connections;
 
-// The LocalRouter facade: whatever box sits on the local network and Alexander wants to look at - a local LLM gateway, the
+// The LocalRouter facade: whatever box sits on the local network and BetterOS wants to look at - a local LLM gateway, the
 // home router's admin page, the Comcast gateway. The Services panel (and anything else) only knows ILocalRouter, so another
-// router is swapped in by writing one class and changing one registration line (AddAlexanderConnections). Networking lives
+// router is swapped in by writing one class and changing one registration line (AddBetterOSConnections). Networking lives
 // here, in Services; the panel calls the router.* named calls (Core.ConnectionCalls.cs).
 //
-// Access: a token the user pastes (never typed by Alexander, never read from a page), saved only in the ConnectionVault -
+// Access: a token the user pastes (never typed by BetterOS, never read from a page), saved only in the ConnectionVault -
 // encrypted for this Windows account - and only ever sent to the address the user gave, which must be a local one
-// (loopback, a private LAN address, a single-word name or .local / .lan / .home.arpa). Alexander holds no cookie, so
+// (loopback, a private LAN address, a single-word name or .local / .lan / .home.arpa). BetterOS holds no cookie, so
 // "Clear access" - remove the token - ends everything: nothing is left that could act as a session.
 public enum RouterKind {
 	LlmGateway,
@@ -144,7 +144,7 @@ internal static class RouterHttp {
 		var started = Stopwatch.GetTimestamp();
 
 		try {
-			// Per call and no cookies, no redirects followed: Alexander keeps no session and a login page's redirect is just reported.
+			// Per call and no cookies, no redirects followed: BetterOS keeps no session and a login page's redirect is just reported.
 			using var handler = new SocketsHttpHandler {
 				UseCookies = false,
 				AllowAutoRedirect = false,
@@ -154,7 +154,7 @@ internal static class RouterHttp {
 
 			using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(6) };
 			using var request = new HttpRequestMessage(HttpMethod.Get, url);
-			request.Headers.UserAgent.ParseAdd("Alexander");
+			request.Headers.UserAgent.ParseAdd("BetterOS");
 			request.Headers.Accept.ParseAdd("application/json, text/html;q=0.8, */*;q=0.5");
 
 			if (bearer is not null) {
@@ -382,7 +382,7 @@ public sealed class WebAdminRouter(string id, RouterKind kind, string label, Con
 
 public static class RouterRegistration {
 	// The three boxes. To use another router, give its adapter's class here (same id, so its saved address and token carry over).
-	public static IServiceCollection AddAlexanderRouters(this IServiceCollection services) {
+	public static IServiceCollection AddBetterOSRouters(this IServiceCollection services) {
 		services.AddSingleton<ILocalRouter>(provider => new LlmGatewayRouter("gateway", "Local LLM gateway", provider.GetRequiredService<ConnectionVault>(), provider.GetRequiredService<ConnectionConfig>()));
 		services.AddSingleton<ILocalRouter>(provider => new WebAdminRouter("router", RouterKind.HomeRouter, "Home router", provider.GetRequiredService<ConnectionVault>(), provider.GetRequiredService<ConnectionConfig>()));
 		services.AddSingleton<ILocalRouter>(provider => new WebAdminRouter("comcast", RouterKind.IspGateway, "Comcast gateway", provider.GetRequiredService<ConnectionVault>(), provider.GetRequiredService<ConnectionConfig>()));

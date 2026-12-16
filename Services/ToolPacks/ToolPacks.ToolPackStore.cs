@@ -1,12 +1,12 @@
 using System.Collections.Concurrent;
 using System.Text.Json;
 
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BetterOS.Services.Contracts;
+using BetterOS.Shared;
 
-namespace Alexander.Services.ToolPacks;
+namespace BetterOS.Services.ToolPacks;
 
-// A tool pack: what Alexander knows about one external program's
+// A tool pack: what BetterOS knows about one external program's
 // command line, in the same CommandDefinition/CommandFlag templates the
 // shell layer uses for its own commands. Text is the full command as
 // typed, starting with the program ("git", "git commit", "git remote

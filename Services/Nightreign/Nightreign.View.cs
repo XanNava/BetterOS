@@ -1,8 +1,8 @@
 using System.Globalization;
 
-using Alexander.Graphics;
+using BetterOS.Graphics;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // The module's tab (View > Service views, or a command window's Views).
 internal sealed class GameEventViewProvider(IGameEvents events, IRecordingEncoder encoder) : IServiceViewProvider {

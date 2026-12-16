@@ -1,15 +1,15 @@
-using Alexander.Contracts;
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Services.Contracts;
+using BetterOS.Shared;
 
-namespace Alexander.Services.Automation;
+namespace BetterOS.Services.Automation;
 
 // The automation service's command layer: creating, starting, stopping
 // and removing folder-worker services (repeat, watch, ...). Named
 // "service", so from the shell layer its commands keep their existing
 // names ("/service list", "/service create", ...); after "/service"
 // transfers control here they're just "list", "create", ...
-// Registered by AddAlexanderFolderServices.
+// Registered by AddBetterOSFolderServices.
 public sealed class AutomationCommandLayer(
 	ICurrentFolder currentFolder,
 	IServiceRegistry serviceRegistry,
@@ -249,7 +249,7 @@ public sealed class AutomationCommandLayer(
 	}
 
 	// --- persistence: one JSON file per service, inside the folder it
-	// operates on (see Alexander.Platform.Shared.AppPaths.ServicesFolder) --------
+	// operates on (see BetterOS.Platform.Shared.AppPaths.ServicesFolder) --------
 
 	private static async Task<IReadOnlyList<ServiceDefinition>> LoadAllAsync(
 		string folder,

@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Runtime.Versioning;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // Running: the game's process is there. InFront: its window is the one in
 // front (only then are squares taken); Client: that window's picture, in

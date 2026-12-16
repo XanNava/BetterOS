@@ -1,4 +1,4 @@
-namespace Alexander.Graphics;
+namespace BetterOS.Graphics;
 
 // A window's settings drawn in place of its content - the same for every
 // window: a service view (its Shell draws it) and the GUI's own panels (the

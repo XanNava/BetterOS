@@ -1,4 +1,4 @@
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 // What happens to rows that still point at a row being deleted.
 public enum OnReferenced {

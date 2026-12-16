@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Text.Json;
 
-using Alexander.Shared;
+using BetterOS.Shared;
 
-namespace Alexander.Services.AI;
+namespace BetterOS.Services.AI;
 
-// What AI requests cost, and the limits Alexander holds them to.
+// What AI requests cost, and the limits BetterOS holds them to.
 //
 //   ai-prices.json  USD per million input and output tokens, by model, and
 //                   "limits": maxPerRequest (an Ask AI plan's estimate may

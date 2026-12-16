@@ -1,4 +1,4 @@
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // ---------------------------------------------------------------------
 // Main: the catalog of every command the app understands - the shell
@@ -71,8 +71,8 @@ public sealed class CommandCatalog {
 			new("--confirm", "Required to actually rebuild.", IsBoolean: true)
 		], CommandSections.Shell),
 
-		new("/exit", "Leaves the current service layer; at the shell layer, closes Alexander.", [], CommandSections.Shell),
-		new("/quit", "Closes Alexander from any layer.", [], CommandSections.Shell)
+		new("/exit", "Leaves the current service layer; at the shell layer, closes BetterOS.", [], CommandSections.Shell),
+		new("/quit", "Closes BetterOS from any layer.", [], CommandSections.Shell)
 	];
 
 	public IReadOnlyList<CommandDefinition> Definitions { get; }

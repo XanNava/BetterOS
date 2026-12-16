@@ -1,8 +1,8 @@
 using System.Text;
 
-using Alexander.Shared;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // The output writer every handler gets: passes everything on to the real
 // one (console or GUI), and also keeps a copy of what the command running

@@ -1,4 +1,4 @@
-namespace Alexander.Contracts;
+namespace BetterOS.Contracts;
 
 // One plain AI request for a host - a Worker's AI step: an instruction,
 // optionally with the previous step's output as its input, answered by

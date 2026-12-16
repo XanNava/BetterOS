@@ -2,19 +2,19 @@
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<AssemblyName>Alexander</AssemblyName>
+		<AssemblyName>BetterOS</AssemblyName>
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<RootNamespace>Alexander.Platform.Shell</RootNamespace>
+		<RootNamespace>BetterOS.Platform.Shell</RootNamespace>
 		<InvariantGlobalization>true</InvariantGlobalization>
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Contracts\Alexander.IDT.csproj" />
-	  <ProjectReference Include="..\Core\Alexander.Core.csproj" />
-	  <ProjectReference Include="..\Graphics\Alexander.Graphics.csproj" />
-	  <ProjectReference Include="..\Hosting\Alexander.Hosting.csproj" />
+	  <ProjectReference Include="..\Contracts\BetterOS.IDT.csproj" />
+	  <ProjectReference Include="..\Core\BetterOS.Core.csproj" />
+	  <ProjectReference Include="..\Graphics\BetterOS.Graphics.csproj" />
+	  <ProjectReference Include="..\Hosting\BetterOS.Hosting.csproj" />
 	</ItemGroup>
 
 	<!-- Deliberately NO reference to Core: that's what lets Core be

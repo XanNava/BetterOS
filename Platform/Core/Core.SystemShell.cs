@@ -1,13 +1,13 @@
 using System.Management.Automation;
 using System.Management.Automation.Runspaces;
 
-using Alexander.Contracts;
-using Alexander.Services.ToolPacks;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Services.ToolPacks;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
-// Runs "?" input - system commands, as opposed to Alexander's own - in
+// Runs "?" input - system commands, as opposed to BetterOS's own - in
 // an in-process PowerShell (the Microsoft.PowerShell.SDK package, the
 // same engine pwsh is built from, so it behaves the same on Windows,
 // Linux and macOS). PowerShell rather than per-OS shells because it
@@ -21,8 +21,8 @@ namespace Alexander.Core;
 // would in a terminal. A second runspace serves completion only, so Tab
 // still works while a long command is running in the first.
 //
-// The runspace's location follows Alexander's current folder in both
-// directions: /cd moves it, and ?cd (Set-Location) moves Alexander.
+// The runspace's location follows BetterOS's current folder in both
+// directions: /cd moves it, and ?cd (Set-Location) moves BetterOS.
 //
 // PowerShell only knows the arguments of its own commands (and of
 // programs a module has registered a completer for). Every other
@@ -58,7 +58,7 @@ public sealed class SystemShell(
 
 	// The folder each runspace was last moved to, so a location the
 	// user moved to themselves (e.g. ?cd HKLM:\) is only overridden when
-	// Alexander's own folder actually changed.
+	// BetterOS's own folder actually changed.
 	private string? commandFolder;
 	private string? completionFolder;
 
@@ -140,7 +140,7 @@ public sealed class SystemShell(
 			catch (RuntimeException exception) {
 				// Parse errors and terminating errors ("throw", a
 				// -ErrorAction Stop) - the command's own fault, so shown
-				// as-is rather than as an Alexander error.
+				// as-is rather than as an BetterOS error.
 				output.WriteError(exception.ErrorRecord?.ToString() ?? exception.Message);
 			}
 		}
@@ -269,7 +269,7 @@ public sealed class SystemShell(
 
 	// PowerShell writes relative paths as ".\name" (or "./name"); drop
 	// that when it wasn't typed, so "?cd Al" can still complete to
-	// "?cd Alexander\".
+	// "?cd BetterOS\".
 	private static string Replacement(CompletionResult match, string typedWord) {
 		var text = match.CompletionText;
 
@@ -285,7 +285,7 @@ public sealed class SystemShell(
 				: text;
 	}
 
-	// Moves the runspace to Alexander's current folder if that changed
+	// Moves the runspace to BetterOS's current folder if that changed
 	// since the runspace was last moved; returns the folder it's now in.
 	private string SyncLocation(Runspace runspace, string? syncedFolder) {
 		var folder = folderState.Folder;
@@ -302,7 +302,7 @@ public sealed class SystemShell(
 	}
 
 	// The other direction: a ?cd (or anything else that moved the
-	// runspace) becomes Alexander's current folder, saved the same way
+	// runspace) becomes BetterOS's current folder, saved the same way
 	// /cd saves it.
 	private async Task AdoptLocationAsync(
 		Runspace runspace,

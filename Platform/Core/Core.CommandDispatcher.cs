@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BetterOS.Contracts;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 public sealed class CommandDispatcher {
 	private readonly CommandCatalog catalog;

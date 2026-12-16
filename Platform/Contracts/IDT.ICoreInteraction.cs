@@ -1,4 +1,4 @@
-namespace Alexander.Contracts;
+namespace BetterOS.Contracts;
 
 // What the shell needs to own the interactive loop itself: the prompt
 // text, completion candidates for whatever's been typed so far, and

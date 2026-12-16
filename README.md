@@ -1,8 +1,8 @@
-# Alexander
+# BetterOS
 
 > **⚠️ Read the license before you use this software.**
 >
-> Alexander is **proprietary, source-available software, not open source.** Using it
+> BetterOS is **proprietary, source-available software, not open source.** Using it
 > requires a paid yearly license that you request from the author and that is granted
 > per person. Pricing starts at **$10/year**; companies pay for every person who uses
 > it (10 or more employees: $100 per person).
@@ -28,4 +28,4 @@ Each project has a `README.md` beside its code.
 | Shell (the program: console, or hosted by the GUI) | [Platform/Shell](Platform/Shell/README.md) |
 | Services (AI, automation, Explorer, tool packs, database, connections, game watcher) | [Services](Services/README.md) |
 
-The GUI and its projects are in the `Alexander.GUI` repository.
+The GUI and its projects are in the `BetterOS.GUI` repository.

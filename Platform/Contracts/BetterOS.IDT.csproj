@@ -4,10 +4,10 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<RootNamespace>Alexander.Platform.Contracts</RootNamespace>
+		<RootNamespace>BetterOS.Platform.Contracts</RootNamespace>
 		<!-- Keep the assembly name the Shell's PluginLoadContext shares
 		     across the Core boundary (the project file was renamed to IDT). -->
-		<AssemblyName>Alexander.Contracts</AssemblyName>
+		<AssemblyName>BetterOS.Contracts</AssemblyName>
 	</PropertyGroup>
 
 </Project>

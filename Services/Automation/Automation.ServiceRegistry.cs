@@ -1,4 +1,4 @@
-namespace Alexander.Services.Automation;
+namespace BetterOS.Services.Automation;
 
 public sealed record RunningServiceInfo(
 	string Name,
@@ -31,7 +31,7 @@ public interface IServiceRegistry {
 //
 // factories is a type name -> "give me a fresh instance" map, not a list
 // of already-constructed services: each service type is registered
-// Transient in DI (see ServiceCollectionExtensions.AddAlexanderServices),
+// Transient in DI (see ServiceCollectionExtensions.AddBetterOSServices),
 // so calling a factory twice genuinely produces two independent objects -
 // what lets the same TYPE (e.g. "watch") run under two different names at
 // once.

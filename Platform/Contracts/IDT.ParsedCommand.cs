@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Alexander.Services.Contracts;
+namespace BetterOS.Services.Contracts;
 
 // Raised for "you gave this command bad input" - things the interactive
 // user can fix by typing something different: a missing flag, a

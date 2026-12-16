@@ -1,4 +1,4 @@
-namespace Alexander.Contracts;
+namespace BetterOS.Contracts;
 
 // The reloadable command layer. The shell only ever talks to Core through
 // this interface, never through a concrete Core type - Core types live

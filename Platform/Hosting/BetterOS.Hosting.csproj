@@ -3,17 +3,17 @@
   <!--
     The GUI <-> Shell protocol: newline-delimited JSON over the Shell's
     stdin/stdout when it runs with "host" (see HostProtocol). Referenced
-    by Alexander.Shell and Alexander.Gui - and nothing else; Core never
+    by BetterOS.Shell and BetterOS.Gui - and nothing else; Core never
     sees it.
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>Alexander.Hosting</RootNamespace>
+    <RootNamespace>BetterOS.Hosting</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Graphics\Alexander.Graphics.csproj" />
+    <ProjectReference Include="..\Graphics\BetterOS.Graphics.csproj" />
   </ItemGroup>
 
 </Project>

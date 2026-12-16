@@ -1,6 +1,6 @@
-using Alexander.Contracts;
+using BetterOS.Contracts;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // Adapts one IServiceCommandLayer to the dispatcher's ICommandHandler
 // shape. CommandDispatcher creates one per registered layer, so a

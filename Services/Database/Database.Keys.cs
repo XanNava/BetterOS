@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 // Key links and attachments: matching rows of one table with rows of another by the values of two
 // fields, and showing the matching rows of a table under one row of another.

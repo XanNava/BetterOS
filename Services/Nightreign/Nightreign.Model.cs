@@ -4,10 +4,10 @@ using System.Runtime.Versioning;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-using Alexander.Graphics;
-using Alexander.Shared;
+using BetterOS.Graphics;
+using BetterOS.Shared;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // How the squares are taken: the tab's gear and "/game squares" both write
 // these (view-settings.json, the same for every Shell), and the watcher
@@ -218,7 +218,7 @@ public sealed class GameEventRequest {
 	public DateTime At { get; set; }
 }
 
-// %AppData%\Alexander\nightreign-events.json
+// %AppData%\BetterOS\nightreign-events.json
 public sealed class GameEventConfig {
 	public bool Enabled { get; set; }
 
@@ -243,7 +243,7 @@ public sealed class GameEventConfig {
 	// window, the rest black (HLS: a playlist and segments).
 	public bool Record { get; set; }
 
-	// Where recordings go; null: Videos\Alexander.
+	// Where recordings go; null: Videos\BetterOS.
 	public string? RecordFolder { get; set; }
 
 	// The path of ffmpeg.exe; null: looked for.
@@ -332,7 +332,7 @@ public interface IGameEventStore {
 public sealed class GameEventStore : IGameEventStore {
 	public const int MaxSamples = 300;
 
-	private const string LockName = @"Local\Alexander.Nightreign.Events.Config";
+	private const string LockName = @"Local\BetterOS.Nightreign.Events.Config";
 
 	private static readonly JsonSerializerOptions Json = new() {
 		WriteIndented = true,
@@ -641,8 +641,8 @@ internal sealed class SharedBlock<T> : IDisposable where T : class {
 	private readonly Mutex gate;
 
 	public SharedBlock(string name) {
-		map = MemoryMappedFile.CreateOrOpen($@"Local\Alexander.Nightreign.{name}", Capacity);
-		gate = new Mutex(false, $@"Local\Alexander.Nightreign.{name}.Lock");
+		map = MemoryMappedFile.CreateOrOpen($@"Local\BetterOS.Nightreign.{name}", Capacity);
+		gate = new Mutex(false, $@"Local\BetterOS.Nightreign.{name}.Lock");
 	}
 
 	public void Write(T value) {

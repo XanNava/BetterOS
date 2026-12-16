@@ -1,12 +1,12 @@
-using Alexander.Contracts;
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Services.Contracts;
+using BetterOS.Shared;
 
-namespace Alexander.Services.ToolPacks;
+namespace BetterOS.Services.ToolPacks;
 
 // Manages tool packs: "/tool learn --command=git" reads git's help into
 // a pack, and from then on "?git " completes git's subcommands and
-// flags. Registered by AddAlexanderToolPacks.
+// flags. Registered by AddBetterOSToolPacks.
 public sealed class ToolPackCommandLayer(
 	IToolPackStore store,
 	ToolPackLearner learner,

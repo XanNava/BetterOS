@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Runtime.Versioning;
 
-using Alexander.Contracts;
-using Alexander.Services.Contracts;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Services.Contracts;
+using BetterOS.Shared;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // "/game ...": turning the watching on and off, the events, and teaching
 // them. Works from any command window - whichever Shell is watching does it.
@@ -53,7 +53,7 @@ public sealed class GameEventCommandLayer : IServiceCommandLayer {
 		new("record", "Records what's read: each square where it lies on the window. Nothing is encoded while you play - the encoder service makes the video (HLS: stream.m3u8 and segments, with ffmpeg) once the application isn't open.", [
 			new("--on", "Record while watching.", IsBoolean: true),
 			new("--off", "Don't record.", IsBoolean: true),
-			new("--folder", "Where recordings go; \"default\" for Videos\\Alexander."),
+			new("--folder", "Where recordings go; \"default\" for Videos\\BetterOS."),
 			new("--ffmpeg", "The path of ffmpeg.exe; \"default\" to look for it."),
 			new("--keep", "yes or no: keep the raw recording after its video is made (default no: it's deleted).")
 		]),

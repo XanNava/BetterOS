@@ -2,9 +2,9 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using System.Text.Json.Nodes;
 
-using Alexander.Services.AI;
+using BetterOS.Services.AI;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // The squares of one moment, as they're shown to a judge: side x side RGB
 // pixels a square, in the grid's order (left to right, top to bottom).

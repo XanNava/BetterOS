@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Reflection;
 
-using Alexander.Contracts;
-using Alexander.Hosting;
-using Alexander.Services.Contracts;
-using Alexander.Shell;
+using BetterOS.Contracts;
+using BetterOS.Hosting;
+using BetterOS.Services.Contracts;
+using BetterOS.Shell;
 
 using var cancellationSource = new CancellationTokenSource();
 
@@ -20,7 +20,7 @@ var coreProjectPath = Path.Combine(
 	solutionRoot,
 	"Platform",
 	"Core",
-	"Alexander.Core.csproj");
+	"BetterOS.Core.csproj");
 
 // NOTE: assumes Core was built in the same configuration/TFM as Shell.
 // Fine for local dev; parameterize if you ever publish these separately.
@@ -37,9 +37,9 @@ var coreAssemblyPath = Path.Combine(
 	"bin",
 	configuration,
 	"net8.0",
-	"Alexander.Core.dll");
+	"BetterOS.Core.dll");
 
-// Host mode: started by Alexander.Gui with --host. Must come before
+// Host mode: started by BetterOS.Gui with --host. Must come before
 // anything writes to the console - stdout carries the protocol.
 if (HostSession.IsRequested(args)) {
 	return await RunHostModeAsync();
@@ -53,7 +53,7 @@ if (HostSession.IsRequested(args)) {
 // instead of assuming it already exists.
 if (!File.Exists(coreAssemblyPath)) {
 	Console.WriteLine(
-		"Alexander.Core.dll was not found; building Core for the first time...");
+		"BetterOS.Core.dll was not found; building Core for the first time...");
 	Console.WriteLine();
 
 	if (!await RunDotnetBuildAsync(
@@ -77,10 +77,10 @@ await host.LoadAsync(
 	shellBaseDirectory,
 	cancellationSource.Token);
 
-Console.WriteLine("Alexander - a folder worker");
+Console.WriteLine("BetterOS - a folder worker");
 Console.WriteLine(
 	"/help: commands | /state: current folder + running services | " +
-	"/exit or /quit: close Alexander | /rebuild --confirm: rebuild + reload Core");
+	"/exit or /quit: close BetterOS | /rebuild --confirm: rebuild + reload Core");
 Console.WriteLine(
 	"Tab/Right: complete one word at a time | Up/Down/Shift+Tab: cycle | Shift+Space: accept all");
 Console.WriteLine();
@@ -187,7 +187,7 @@ async Task<int> RunHostModeAsync() {
 		try {
 			// Always build in host mode: Shell has no project reference to
 			// Core, so building the Shell (or "dotnet run") never rebuilds
-			// it, and a stale Alexander.Core.dll would load silently. An
+			// it, and a stale BetterOS.Core.dll would load silently. An
 			// up-to-date build is incremental and quick.
 			session.ReportStage(HostStages.Building, "Building Core…");
 

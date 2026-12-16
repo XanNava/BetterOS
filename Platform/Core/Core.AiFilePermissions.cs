@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // Where a change lands: inside an AI folder (internal) or anywhere else in
 // the step's folders (external).
@@ -44,7 +44,7 @@ public sealed record AiScope(bool Internal, bool External) {
 // - Edit: edit_file on an existing file.
 // - Rename: move_path within the same folder.
 // - Move: move_path to another folder.
-// - Delete: delete_path (into Alexander's trash).
+// - Delete: delete_path (into BetterOS's trash).
 // What the step itself made in this step may always be changed.
 public sealed record AiFilePermissions(AiScope Create, AiScope Overwrite, AiScope Edit, AiScope Rename, AiScope Move, AiScope Delete) {
 	public static readonly AiFilePermissions None = new(AiScope.Off, AiScope.Off, AiScope.Off, AiScope.Off, AiScope.Off, AiScope.Off);

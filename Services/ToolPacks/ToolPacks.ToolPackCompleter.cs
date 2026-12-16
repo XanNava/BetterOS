@@ -1,11 +1,11 @@
-using Alexander.Services.Contracts;
+using BetterOS.Services.Contracts;
 
-namespace Alexander.Services.ToolPacks;
+namespace BetterOS.Services.ToolPacks;
 
 // Completion for an external program's command line from its pack: the
 // next subcommand, or a flag of the deepest subcommand typed so far.
 // Flags are completed in the program's own syntax ("--message", then a
-// space and the value), not Alexander's "--flag=value".
+// space and the value), not BetterOS's "--flag=value".
 public static class ToolPackCompleter {
 	// text is the command line without the leading "?", e.g. "git com".
 	// Every candidate is a full replacement for text.

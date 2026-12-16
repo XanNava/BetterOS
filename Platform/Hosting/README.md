@@ -1,14 +1,14 @@
-# Alexander.Hosting
+# BetterOS.Hosting
 
 The protocol between the GUI and a Shell started with `--host`: newline-delimited JSON on the Shell's stdin and stdout.
 Every command window in the GUI owns one Shell process and talks to it this way.
 
 | | |
 |---|---|
-| Project file | `Alexander.Hosting.csproj` (net8.0, namespace `Alexander.Hosting`) |
-| References | `Alexander.Graphics` (the protocol carries `DrawOp`s) |
+| Project file | `BetterOS.Hosting.csproj` (net8.0, namespace `BetterOS.Hosting`) |
+| References | `BetterOS.Graphics` (the protocol carries `DrawOp`s) |
 | Level | 1, plumbing |
-| Used by | `Alexander.Shell` and `Alexander.Gui`, and nothing else: Core never sees it |
+| Used by | `BetterOS.Shell` and `BetterOS.Gui`, and nothing else: Core never sees it |
 | Changing it costs | a Shell restart (it is part of the Shell itself); the GUI needs a rebuild and restart |
 
 ## The one file

@@ -1,4 +1,4 @@
-namespace Alexander.Services.Contracts;
+namespace BetterOS.Services.Contracts;
 
 // What /help prints, what flag validation checks against, and what
 // tab-completion suggests for one command.

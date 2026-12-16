@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 // Text search over every table at once, scored - the Elasticsearch / Lucene way
 // of asking, next to SQL's exact way. What a query can hold (words are

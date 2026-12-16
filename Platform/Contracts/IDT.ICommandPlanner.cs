@@ -1,7 +1,7 @@
-namespace Alexander.Contracts;
+namespace BetterOS.Contracts;
 
-// Turns a plain-language request into Alexander commands with an AI: the
-// request is wrapped in a template listing the commands Alexander has
+// Turns a plain-language request into BetterOS commands with an AI: the
+// request is wrapped in a template listing the commands BetterOS has
 // (from its live catalog), the answer is scanned for them, and a second
 // AI pass reviews each before anything runs. Nothing is run here - the
 // host shows the plan and runs what the person confirms. Implemented by
@@ -19,7 +19,7 @@ public interface ICommandPlanner {
 }
 
 // Tokens are estimates (about 4 characters each) until a reply reports them.
-// The limits are Alexander's own (ai-prices.json; null = none) and today's
+// The limits are BetterOS's own (ai-prices.json; null = none) and today's
 // spending so far.
 public sealed record PlannerInfo(
 	int EstimatedInputTokens,
@@ -44,7 +44,7 @@ public sealed record PlannerProfile(
 	string? Blocked);
 
 // Verdict: "run" or "skip" from the review pass; "blocked" when the line
-// isn't an allowed Alexander command (it never reaches the review);
+// isn't an allowed BetterOS command (it never reaches the review);
 // "unreviewed" when the review's answer couldn't be read.
 public sealed record PlannedCommand(string Text, string? Identifier, string Verdict, string Reason);
 

@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Alexander.Graphics;
+namespace BetterOS.Graphics;
 
 // A service view's settings (its gear): how every view of that kind is
 // shown. A page has a title and an icon (shown at the top right while it's
@@ -27,7 +27,7 @@ public sealed record ViewSettingsPage(string Title, ViewIcon Icon, IReadOnlyList
 	}
 }
 
-// Where views' settings are kept: %AppData%\Alexander\view-settings.json,
+// Where views' settings are kept: %AppData%\BetterOS\view-settings.json,
 // { "<view>": { "<key>": "<value>" } } - the same for every view of a kind,
 // in every Shell (re-read when the file changes).
 public static class ViewSettingsStore {
@@ -36,7 +36,7 @@ public static class ViewSettingsStore {
 	private static DateTime readAt = DateTime.MinValue;
 
 	private static string FilePath => Path.Combine(
-		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Alexander", "view-settings.json");
+		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BetterOS", "view-settings.json");
 
 	public static string? Get(string view, string key) {
 		lock (Gate) {

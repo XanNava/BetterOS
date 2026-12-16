@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 internal sealed partial class AiFileTools
 {
@@ -203,7 +203,7 @@ internal sealed partial class AiFileTools
 	}
 
 	private string BackupPath(string path) {
-		var trash = trashRoot ?? Path.Combine(Path.GetTempPath(), "Alexander", "trash");
+		var trash = trashRoot ?? Path.Combine(Path.GetTempPath(), "BetterOS", "trash");
 		return Path.Combine(trash, $"ai-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}", Path.GetFileName(path));
 	}
 
@@ -467,9 +467,9 @@ internal sealed partial class AiFileTools
 			return null;
 		}));
 
-		NoteFile(path, "deleted (in Alexander's trash)");
-		Log.Add($"deleted {Short(path)} (kept in Alexander's trash)");
-		return $"Deleted {path} - it's in Alexander's trash ({trash}), and undo brings it back.";
+		NoteFile(path, "deleted (in BetterOS's trash)");
+		Log.Add($"deleted {Short(path)} (kept in BetterOS's trash)");
+		return $"Deleted {path} - it's in BetterOS's trash ({trash}), and undo brings it back.";
 	}
 
 	// A move that also works across drives (folders: copy, then delete).

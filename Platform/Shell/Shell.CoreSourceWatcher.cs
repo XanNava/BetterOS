@@ -1,4 +1,4 @@
-namespace Alexander.Shell;
+namespace BetterOS.Shell;
 
 // Watches the solution's sources so a saved change reloads Core by itself
 // (host mode). Changes are told apart by where they are:

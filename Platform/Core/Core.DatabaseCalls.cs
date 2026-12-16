@@ -1,8 +1,8 @@
-using Alexander.Services.Database;
+using BetterOS.Services.Database;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // The "db.*" named calls: the database module (Services\Database) for the
 // GUI's Database panel - db.info, db.rows, db.query, db.search and the rest;
@@ -29,7 +29,7 @@ internal sealed class DatabaseCallHandler(string name, DatabaseService database)
 }
 
 internal static class DatabaseCallRegistration {
-	public static IServiceCollection AddAlexanderDatabaseCalls(this IServiceCollection services) {
+	public static IServiceCollection AddBetterOSDatabaseCalls(this IServiceCollection services) {
 		foreach (var name in DatabaseService.CallNames) {
 			services.AddSingleton<ICallHandler>(provider =>
 				new DatabaseCallHandler(name, provider.GetRequiredService<DatabaseService>()));

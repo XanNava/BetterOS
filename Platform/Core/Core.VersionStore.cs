@@ -1,8 +1,8 @@
 using System.Xml.Linq;
 
-using Alexander.Shared;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 public sealed record AppVersion(string? Number, string? Notes, string Path, bool Found);
 

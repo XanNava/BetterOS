@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using System.Runtime.Versioning;
 
-using Alexander.Shared;
+using BetterOS.Shared;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 public sealed partial class GameEventWatcher
 {

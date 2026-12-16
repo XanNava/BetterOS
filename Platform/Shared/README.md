@@ -1,11 +1,11 @@
-# Alexander.Shared
+# BetterOS.Shared
 
-Small helpers every other part of Alexander uses: where files live, how JSON is saved, how output and the log are written,
+Small helpers every other part of BetterOS uses: where files live, how JSON is saved, how output and the log are written,
 and the one place that starts processes. No policy and no references.
 
 | | |
 |---|---|
-| Project file | `Alexander.Shared.csproj` (net8.0, namespace `Alexander.Shared`) |
+| Project file | `BetterOS.Shared.csproj` (net8.0, namespace `BetterOS.Shared`) |
 | References | nothing |
 | Level | 1, plumbing |
 | Used by | Core and Services; it is loaded inside Core's load context |
@@ -25,18 +25,18 @@ and the one place that starts processes. No policy and no references.
 ## AppPaths
 
 One instance per Core generation, made by `CoreEntryPoint` from the folder the Shell was launched in and the Shell's own
-folder. Making one creates `%AppData%\Alexander\state` if it is missing.
+folder. Making one creates `%AppData%\BetterOS\state` if it is missing.
 
 | Member | Where it points |
 |---|---|
-| `GlobalRoot` | `%AppData%\Alexander` (`~/.config/Alexander` on Linux) |
+| `GlobalRoot` | `%AppData%\BetterOS` (`~/.config/BetterOS` on Linux) |
 | `StateFolder`, `StateFile`, `LogsFile` | `GlobalRoot\state`, `state\state.json`, `state\logs.txt` |
 | `ClientsFile` | `GlobalRoot\clients.json` (AI clients, keys encrypted) |
 | `ToolPacksFolder` | `GlobalRoot\toolpacks` |
 | `ResolveVersionFile()` | `version.xml` beside the Shell, else in the launch folder |
-| `ServicesFolder(folder)` | `<folder>\.alexander\services`: a folder's own worker definitions travel with the folder |
+| `ServicesFolder(folder)` | `<folder>\.betteros\services`: a folder's own worker definitions travel with the folder |
 
-Other files under `%AppData%\Alexander` (the GUI's settings, panel logs, connections, notes) are named by whoever owns
+Other files under `%AppData%\BetterOS` (the GUI's settings, panel logs, connections, notes) are named by whoever owns
 them; this class only knows the Core-side ones.
 
 ## The rest
@@ -63,3 +63,10 @@ them; this class only knows the Core-side ones.
   only stays true while Shared references nothing.
 - New persistent files go through `JsonFiles.WriteAsync` and get their path from `AppPaths`, so they are written the same
   safe way and found in one place.
+
+## Carrying over data from the Alexander days
+
+`LegacyData.MigrateAppData()` copies `%AppData%\Alexander` into `%AppData%\BetterOS` the first time any process starts
+(from the `AppPaths` constructor, and from the GUI host's `Main`). It only copies, never overwrites, never deletes; the
+marker file `.migrated-from-alexander` is written after a copy with no failures. `MetaFolder.Of(folder)` returns
+`<folder>\.betteros` and renames an existing `<folder>\.alexander` to it on first use. `ServicesFolder` goes through it.

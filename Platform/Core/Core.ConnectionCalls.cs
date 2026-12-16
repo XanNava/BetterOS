@@ -2,12 +2,12 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-using Alexander.Services.AI;
-using Alexander.Services.Connections;
+using BetterOS.Services.AI;
+using BetterOS.Services.Connections;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // The named calls the Services panel makes (ARCHITECTURE section 5). Networking and storage are in Services\Connections and
 // Services\AI; these only turn JSON into calls and back. Nothing here ever returns, logs or echoes a token.
@@ -41,7 +41,7 @@ internal static class ConnectionCallRegistration {
 
 	private static JsonNode Node<T>(T value) => JsonSerializer.SerializeToNode(value, Web)!;
 
-	public static IServiceCollection AddAlexanderConnectionCalls(this IServiceCollection services) {
+	public static IServiceCollection AddBetterOSConnectionCalls(this IServiceCollection services) {
 		void Add(string name, Func<IServiceProvider, JsonObject, CancellationToken, Task<JsonNode?>> run) {
 			services.AddSingleton<ICallHandler>(provider => new FuncCallHandler(name, (payload, token) => run(provider, payload, token)));
 		}

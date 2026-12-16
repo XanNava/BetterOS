@@ -1,6 +1,6 @@
 using System.Runtime.Versioning;
 
-namespace Alexander.Services.Explorer;
+namespace BetterOS.Services.Explorer;
 
 internal sealed record OpenResult(string Action, string Path, string? Group, long Hwnd);
 
@@ -132,7 +132,7 @@ internal sealed class ExplorerManager {
 	}
 
 	// path must be an absolute path to an existing folder - the command
-	// layer resolves and checks it against Alexander's current folder.
+	// layer resolves and checks it against BetterOS's current folder.
 	public OpenResult Open(string path, OpenMode? modeOverride) {
 		lock (gate) {
 			var key = PathKey.Norm(path);

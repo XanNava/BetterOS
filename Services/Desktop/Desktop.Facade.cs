@@ -5,9 +5,9 @@ using System.Text;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Alexander.Services.Desktop;
+namespace BetterOS.Services.Desktop;
 
-// One application with a window on the desktop, as the rest of Alexander
+// One application with a window on the desktop, as the rest of BetterOS
 // sees it: a facade over processes and windows. A program with several
 // windows is one application.
 //   State: "in front" (one of its windows is), "minimized" (all are), else "open".
@@ -39,7 +39,7 @@ public interface IDesktop {
 
 // Registered by the module that provides it; Windows only.
 public static class DesktopServiceCollectionExtensions {
-	public static IServiceCollection AddAlexanderDesktop(this IServiceCollection services) {
+	public static IServiceCollection AddBetterOSDesktop(this IServiceCollection services) {
 		if (!OperatingSystem.IsWindows()) {
 			return services;
 		}
@@ -57,7 +57,7 @@ public static class DesktopServiceCollectionExtensions {
 // Top-level windows with EnumWindows, the way the taskbar would list them: visible,
 // titled, not owned by another window, not a tool window, not cloaked (a
 // suspended store app keeps a hidden window). Cached for a moment: a few
-// windows of Alexander ask at once.
+// windows of BetterOS ask at once.
 [SupportedOSPlatform("windows")]
 internal sealed class WindowsDesktop(IEnumerable<IDesktopAnnotator> annotators) : IDesktop {
 	private static readonly TimeSpan Fresh = TimeSpan.FromMilliseconds(1500);

@@ -1,4 +1,4 @@
-namespace Alexander.Contracts;
+namespace BetterOS.Contracts;
 
 // Read-only session details a host can show and persist. Implemented by
 // the IDT that CoreEntryPoint returns; a host checks for it with "is".

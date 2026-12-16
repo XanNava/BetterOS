@@ -1,4 +1,4 @@
-namespace Alexander.Shared;
+namespace BetterOS.Shared;
 
 // Decouples command logic from the console: every handler prints through
 // this instead of calling Console.* directly, so output is one

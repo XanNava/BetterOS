@@ -5,7 +5,7 @@ using System.Net.Sockets;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace Alexander.Services.Connections;
+namespace BetterOS.Services.Connections;
 
 // "Is the connection (Comcast) up?", measured from this PC with no login and no account data: ping the default gateway,
 // then a few public addresses (ICMP only - what is sent is an empty echo). The difference is the point:
@@ -14,7 +14,7 @@ namespace Alexander.Services.Connections;
 //   outage      the gateway answers but the internet doesn't: most likely the provider (Comcast) is down
 //   gateway-down  not even the gateway answers: a local problem (cable, Wi-Fi, the box itself)
 //   offline     this PC has no network connection at all
-// Every check is kept (net-history.json under %AppData%\Alexander\connections, 24 h of them) so the panel can say how
+// Every check is kept (net-history.json under %AppData%\BetterOS\connections, 24 h of them) so the panel can say how
 // long an outage has lasted and the uptime of the day. The panel asks every couple of minutes while it is open.
 public sealed record NetCheck(
 	string State,

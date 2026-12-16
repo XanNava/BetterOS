@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Alexander.Graphics;
+namespace BetterOS.Graphics;
 
 public readonly record struct Color(byte R, byte G, byte B, byte A = 255) {
 	public static Color Transparent => new(0, 0, 0, 0);

@@ -1,16 +1,16 @@
 using Microsoft.Extensions.DependencyInjection;
 
-using Alexander.Shared;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // Registration grouped by concern, the same convention ASP.NET Core apps
 // use (AddControllers(), AddSwaggerGen(), ...) - keeps CoreEntryPoint.Create
 // itself readable as the app grows. Service modules own their own
-// registration (AddAlexanderFolderServices in Alexander.Services.Automation,
-// AddAlexanderAi in Alexander.Services.AI).
+// registration (AddBetterOSFolderServices in BetterOS.Services.Automation,
+// AddBetterOSAi in BetterOS.Services.AI).
 internal static class ServiceCollectionExtensions {
-	public static IServiceCollection AddAlexanderShared(
+	public static IServiceCollection AddBetterOSShared(
 		this IServiceCollection services,
 		AppPaths paths) {
 
@@ -22,7 +22,7 @@ internal static class ServiceCollectionExtensions {
 		return services;
 	}
 
-	public static IServiceCollection AddAlexanderCore(
+	public static IServiceCollection AddBetterOSCore(
 		this IServiceCollection services) {
 
 		services.AddSingleton<CommandCatalog>();
@@ -52,8 +52,8 @@ internal static class ServiceCollectionExtensions {
 		services.AddSingleton<ICallHandler, ChatCallHandler>();
 		services.AddSingleton<ICallHandler, TerminalGroupCallHandler>();
 		services.AddSingleton<ICallHandler, DesktopCallHandler>();
-		services.AddAlexanderDatabaseCalls();
-		services.AddAlexanderConnectionCalls();
+		services.AddBetterOSDatabaseCalls();
+		services.AddBetterOSConnectionCalls();
 
 		return services;
 	}
@@ -61,7 +61,7 @@ internal static class ServiceCollectionExtensions {
 	// The shell layer's own command groups. Service command layers are
 	// not registered here: each service registers its IServiceCommandLayer
 	// itself, and CommandCatalog/CommandDispatcher pick them all up.
-	public static IServiceCollection AddAlexanderCommandHandlers(
+	public static IServiceCollection AddBetterOSCommandHandlers(
 		this IServiceCollection services) {
 
 		services.AddSingleton<ICommandHandler, CoreCommandHandlers>();

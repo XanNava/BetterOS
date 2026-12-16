@@ -1,8 +1,8 @@
-using Alexander.Contracts;
-using Alexander.Services.Automation;
-using Alexander.Shared;
+using BetterOS.Contracts;
+using BetterOS.Services.Automation;
+using BetterOS.Shared;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // The shell command layer. Implements IDT so the Shell can drive this
 // without ever holding a concrete reference to a type from this
@@ -53,7 +53,7 @@ public sealed class CommandLayer(
 				: paths.LaunchFolder);
 
 		systemShell.WarmUp();
-		log.WriteLine("Alexander started.");
+		log.WriteLine("BetterOS started.");
 
 		return null;
 	}

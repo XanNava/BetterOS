@@ -1,8 +1,8 @@
 using System.Text.Json.Nodes;
 
-using Alexander.Services.AI;
+using BetterOS.Services.AI;
 
-namespace Alexander.Core;
+namespace BetterOS.Core;
 
 // An AI step's autocompact setting (the gear line under an AI step, in the Worker
 // window and in the command window's workers list): once the conversation is

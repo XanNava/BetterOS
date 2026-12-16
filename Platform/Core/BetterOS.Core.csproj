@@ -4,23 +4,23 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<RootNamespace>Alexander.Platform.Core</RootNamespace>
+		<RootNamespace>BetterOS.Platform.Core</RootNamespace>
 
 		<!-- Loaded into a collectible AssemblyLoadContext from a byte
 		     stream, not a locked file path - see Platform/Shell/PluginLoadContext.cs
 		     and Platform/Shell/CoreHost.cs. CopyLocalLockFileAssemblies makes
 		     sure every dependency (including transitive ones from Shared
-		     and Capabilities) lands beside Alexander.Platform.Core.dll in
+		     and Capabilities) lands beside BetterOS.Platform.Core.dll in
 		     its own bin folder, since the plugin context resolves
 		     siblings from there, not from Shell's output folder. -->
 		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\Services\Alexander.Service.csproj" />
-		<ProjectReference Include="..\Contracts\Alexander.IDT.csproj" />
-		<ProjectReference Include="..\Shared\Alexander.Shared.csproj" />
-		<ProjectReference Include="..\Graphics\Alexander.Graphics.csproj" />
+		<ProjectReference Include="..\..\Services\BetterOS.Service.csproj" />
+		<ProjectReference Include="..\Contracts\BetterOS.IDT.csproj" />
+		<ProjectReference Include="..\Shared\BetterOS.Shared.csproj" />
+		<ProjectReference Include="..\Graphics\BetterOS.Graphics.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

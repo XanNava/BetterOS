@@ -1,6 +1,6 @@
-using Alexander.Services.AI;
+using BetterOS.Services.AI;
 
-namespace Alexander.Services.Nightreign;
+namespace BetterOS.Services.Nightreign;
 
 // Says when the AI shouldn't be asked any more because the usage is about
 // to run out. Asked before every question; a test gives its own.

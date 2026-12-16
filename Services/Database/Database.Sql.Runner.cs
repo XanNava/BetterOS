@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Alexander.Services.Database;
+namespace BetterOS.Services.Database;
 
 internal sealed class SqlRunner(DbDatabase db, int maxRows) {
 	private static readonly HashSet<string> Aggregates = ["count", "sum", "avg", "min", "max"];

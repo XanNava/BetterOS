@@ -1,4 +1,4 @@
-namespace Alexander.Graphics;
+namespace BetterOS.Graphics;
 
 // Remote rendering. A view renders into a RecordingGraphics in the process
 // that owns it (the Shell); the recorded ops travel to the GUI, which

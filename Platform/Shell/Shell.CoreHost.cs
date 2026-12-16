@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-using Alexander.Contracts;
+using BetterOS.Contracts;
 
-namespace Alexander.Shell;
+namespace BetterOS.Shell;
 
 internal sealed class CoreHost : IAsyncDisposable {
 	private PluginLoadContext? context;
@@ -43,9 +43,9 @@ internal sealed class CoreHost : IAsyncDisposable {
 			}
 		}
 
-		var entryPointType = assembly.GetType("Alexander.Core.CoreEntryPoint")
+		var entryPointType = assembly.GetType("BetterOS.Core.CoreEntryPoint")
 			?? throw new InvalidOperationException(
-				"Alexander.Core.CoreEntryPoint was not found in the " +
+				"BetterOS.Core.CoreEntryPoint was not found in the " +
 				"built Core assembly.");
 
 		IDT instance;
@@ -127,7 +127,7 @@ internal sealed class CoreHost : IAsyncDisposable {
 		if (candidates.Count == 0) {
 			return $"CoreEntryPoint.{name} was not found in {coreAssemblyPath} " +
 				$"(built {File.GetLastWriteTime(coreAssemblyPath):g}). " +
-				"That Core build is out of date - rebuild Alexander.Core.";
+				"That Core build is out of date - rebuild BetterOS.Core.";
 		}
 
 		var details = candidates
